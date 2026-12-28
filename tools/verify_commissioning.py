@@ -3,12 +3,15 @@
 from scriptengine import *
 import os, time, traceback
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-log=open(os.path.join(root,'evidence','commissioning','ide-simulation.log'),'w')
+integrated=globals().get('test_integrated',False)
+path=('advanced','controller.log') if integrated else ('commissioning','ide-simulation.log')
+log=open(os.path.join(root,'evidence',*path),'w')
 def say(*args):
     log.write(' '.join(str(x) for x in args)+'\n')
     log.flush()
 def test():
-    p=projects.open(os.path.join(root,'plc','hmi','PCB-HMI-Commissioning.project'))
+    project='PCB-HMI-Integrated.project' if integrated else 'PCB-HMI-Commissioning.project'
+    p=projects.open(os.path.join(root,'plc','hmi',project))
     dev=p.find('Device',True)[0]
     dev.set_simulation_mode(True)
     if not dev.get_simulation_mode():raise RuntimeError('Simulation required')
@@ -69,6 +72,29 @@ def test():
         check('Separate start',Epoch=3,State=1,Convey=True)
         put(UIStop=True)
         check('HMI stop',Alarm=24,State=5,Convey=False,SortRun=False)
+        if integrated:
+            put(UIAck=True)
+            put(UIConfirm=True)
+            put(UIReset=True)
+            put(UIStart=True)
+            put(EntryEye=True)
+            put(EntryEye=False)
+            put(GateEye=True,CmdJam=True)
+            check('Actuator unavailable at gate',Alarm=21,State=5,Decisions=0,StrokeCount=0,
+                  SortRun=False,Convey=False,**{'Permit.Fault':True,'Permit.Release':False})
+            put(CmdJam=False)
+            put(UIAck=True)
+            put(UIConfirm=True)
+            put(UIReset=True)
+            check('Restore alone cannot clear',State=5,Denials=2,Decisions=0,**{'Permit.Fault':True})
+            put(GateEye=False)
+            put(UIConfirm=True)
+            put(UIReset=True)
+            check('Accepted reset clears interlock',State=0,Alarm=0,Convey=False,SortRun=False,
+                  **{'Permit.Fault':False,'Permit.Release':False})
+            put(UIStart=True)
+            check('New batch',State=1,Epoch=5,Decisions=0,Convey=True)
+            put(UIStop=True)
         say('PASS')
     finally:
         oa.stop()

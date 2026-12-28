@@ -6,7 +6,11 @@ The integrated CODESYS Visualization is called **Cell_HMI**. The projects were b
 
 ![Cell HMI showing a rejected reset for an occupied gate](../evidence/hmi/reset-denied.png)
 
-## Live commissioning
+## Integrated R1.4 project
+
+The [current project](../plc/hmi/PCB-HMI-Integrated.project) runs FB_ReleasePermission and uses signature 21572. See the [live checkout and PLC report](ADVANCED.md) for the startup procedure, replay vectors and timer measurements.
+
+## R1.3 live commissioning
 
 Open [PCB-HMI-Commissioning.project](../plc/hmi/PCB-HMI-Commissioning.project) for the tested Control Win and OIP integration. It adds counters for blocked duplicates and sorter starts to the external visualization. The [R1.3 report](FAULT_TESTS.md) covers the direct desktop batch, both link-loss tests and occupied recovery. The video above uses the separate training fixture.
 

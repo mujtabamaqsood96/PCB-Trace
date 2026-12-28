@@ -1,6 +1,6 @@
 # PCB-Inspector commissioning notes
 
-For the current HMI with signature 21571 see the [commissioning report](FAULT_TESTS.md). The instructions below cover the earlier 21570 application.
+For the current 21572 application see the [R1.4 instructions](ADVANCED.md). For 21571 use the [R1.3 commissioning report](FAULT_TESTS.md). The instructions below cover the earlier 21570 application.
 
 ## Scope
 

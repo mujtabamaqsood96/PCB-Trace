@@ -14,9 +14,9 @@ def edges(rows, key, mask):
     return [r for i, r in enumerate(rows) if r[key] & mask and
             (i == 0 or not rows[i-1][key] & mask)]
 
-def desktop(rows):
-    assert rows[0]['state'] == 6
-    rows = [r for r in rows if r['epoch'] == 4]
+def desktop(rows,epoch=4,initial=6):
+    assert rows[0]['state'] == initial
+    rows = [r for r in rows if r['epoch'] == epoch]
     assert all(r['alarm'] == r['buttons'] == 0 and r['sensors'] & 16 for r in rows)
     admissions, gates = [edges(rows,'sensors',mask) for mask in (2,1)]
     releases = edges(rows,'output',4)

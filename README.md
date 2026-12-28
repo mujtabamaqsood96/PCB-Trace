@@ -2,6 +2,10 @@
 
 **Would you release board 041 on a PASS for 042?** A simulated inspection station finishes two jobs out of order. This project replays that mistake, tests two alternatives, and follows each decision through to its exit sensor.
 
+**R1.4 · All 32 acceptance cases passed across the recorded revisions.** [Verification report](docs/ADVANCED.md) · [Integrated HMI](plc/hmi/PCB-HMI-Integrated.project) · [Desktop scene](scene/PCB-Line.oip) · [Live trace](evidence/commissioning/20261229-031411-desktop.csv)
+
+The clean checkout ran the four-carrier batch on Control Win and Open Industry Project in 15.672 seconds. The same release interlock passed 1,864 comparisons across 466 CODESYS simulation scans. The [scan table](evidence/advanced/comparison.csv) pairs each PLC output with its expected value. The [acceptance log](ACCEPTANCE_TESTS.csv) identifies the revision and evidence for every case.
+
 **R1.3 · Live HMI and fault tests** · [Commissioning report](docs/FAULT_TESTS.md) · [CODESYS HMI project](plc/hmi/PCB-HMI-Commissioning.project) · [OIP desktop scene](scene/PCB-Line.oip)
 
 A batch started from Cell_HMI on Control Win routed four carriers to the correct exits in 15.531 s. The PLC blocked four duplicate requests. Stopping the PLC during travel left two carriers stationary in OIP. A separate Control Win test with OIP headless verified that reconnecting at an occupied gate leaves the fault latched. [See the timing limitation](docs/FAULT_TESTS.md) before interpreting the results.
@@ -66,9 +70,11 @@ $python = ".\.venv\Scripts\python.exe"
 
 The browser test uses locally installed Edge. The 3D test expects OIP 2026.12.13 in the per-user Programs folder. Each CSV row in the headless tests is a deterministic rerun ending at the stated physics step. To regenerate the benchmark in an empty copy, omit the evidence/evaluation directory in that copy and run `python evaluate_line.py freeze`, then `python evaluate_line.py run`. The freeze stage refuses to overwrite existing data. The evaluator uses only the Python standard library. The optional recording script uses FFmpeg and Edge.
 
-Use the [R1.3 instructions](docs/FAULT_TESTS.md) for the live HMI and [original commissioning instructions](docs/COMMISSIONING.md) for the earlier controller. Run `python tools/verify_faults.py` to check the archived fault traces. See [release verification](evidence/verification.md) for the clean extraction test. The [original specification](PROJECT_SPEC.md) describes planned features as well as delivered ones. The acceptance CSV records actual coverage.
+Use the [R1.4 instructions](docs/ADVANCED.md) for the integrated HMI and PLC tests. The [R1.3 instructions](docs/FAULT_TESTS.md) and [original commissioning instructions](docs/COMMISSIONING.md) cover the earlier controllers. Run `python tools/verify_faults.py` to check the archived fault traces. See [release verification](evidence/verification.md) for the clean extraction test. The [original specification](PROJECT_SPEC.md) describes planned features as well as delivered ones. The acceptance CSV records actual coverage.
 
 ### Résumé wording for the verified scope
+
+- Built and tested a CODESYS Structured Text release interlock against 40 input sequences and four timer scenarios, with zero mismatches across 1,864 output checks in PLC simulation.
 
 - Built a Python PCB inspection simulator and compared three routing policies across 30,000 simulated board executions. ID matching with a 500 ms hold reduced unnecessary reviews from 300 to 200 versus immediate matching.
 - Integrated a CODESYS Structured Text controller with Open Industry Project over Modbus TCP, verified eight simulated carrier routes using exit sensors, and tested jam recovery and loss of simulator polling.

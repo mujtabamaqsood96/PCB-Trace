@@ -1,3 +1,7 @@
+# R1.4 verification · 29 December 2026
+
+The [clean checkout and advanced PLC report](../docs/ADVANCED.md) completes T30, T31 and T32. It includes the local commit, direct desktop trace, CODESYS simulator log and all scan comparisons.
+
 # R1.3 verification · 29 December 2026
 
 The [commissioning report](../docs/FAULT_TESTS.md) records the direct desktop run and the separate headless disconnect test. Both used CODESYS Control Win and a copy of the commissioning project from the working directory.
@@ -17,7 +21,7 @@ Get-Content .\evidence\commissioning\coupled.log -Tail 4
 .\.venv\Scripts\python.exe tools\check_coupled.py
 ```
 
-The tests reused installed dependencies on this PC. T30 remains partial because a fresh checkout has yet to repeat the signed-in Control Win desktop session. The optional extended reference comparison (T31–32) remains outside this release.
+R1.3 reused installed dependencies on this PC. The direct run from a fresh checkout and optional comparisons were completed in R1.4.
 
 ---
 

@@ -1,0 +1,72 @@
+{
+  "snapshot": "b17ab80ef36749abfee61a7bbd99a2ccea3b2b5f",
+  "python": "3.12.10",
+  "application_signature": 21572,
+  "plc": "CODESYS Control Win V3 x64 3.5.22.60",
+  "client": "OIP desktop 2026.12.13",
+  "endpoint": "127.0.0.1:502",
+  "trace": "20261229-031411-desktop.csv",
+  "samples": 662,
+  "routes": [
+    {
+      "token": 41,
+      "direction": "review",
+      "entry_ms": 1016,
+      "gate_ms": 4531,
+      "command_ms": 4844,
+      "plc_hold_ms": 307,
+      "duplicate_ms": 4938,
+      "exit_ms": 5422
+    },
+    {
+      "token": 42,
+      "direction": "pass",
+      "entry_ms": 1953,
+      "gate_ms": 7125,
+      "command_ms": 7172,
+      "plc_hold_ms": 0,
+      "duplicate_ms": 7250,
+      "exit_ms": 7734
+    },
+    {
+      "token": 43,
+      "direction": "pass",
+      "entry_ms": 8953,
+      "gate_ms": 12500,
+      "command_ms": 12828,
+      "plc_hold_ms": 305,
+      "duplicate_ms": 12906,
+      "exit_ms": 13391
+    },
+    {
+      "token": 44,
+      "direction": "pass",
+      "entry_ms": 9859,
+      "gate_ms": 14938,
+      "command_ms": 14984,
+      "plc_hold_ms": 0,
+      "duplicate_ms": 15063,
+      "exit_ms": 15563
+    }
+  ],
+  "batch_ms": 15672,
+  "sha256": {
+    "plc/hmi/PCB-HMI-Integrated.project": "74ee260c53f3be554faf2e1ab19c2f7996a72390eba231b05f56228dce202653",
+    "plc/hmi/Integrated.st": "e4db3d2162b5fa62169e8ffbd77fc6495704b577163b5523910f1d76d8b487da",
+    "plc/ReleasePermission.st": "117f12727cf8ffae66b2256d2ce48504f3a9a3b0760b0143cc817bd7653948b0",
+    "scene/PCB-Line.oip": "ad245f55640616f345bb0ec7eae3e626803b875f3dabd4ea0fc6673e7bab2c87",
+    "tools/observe_hmi.py": "d1f0308b4aa818873bd754cd2271d52a9f9f3ce4923c5072ff10c41a320c4127",
+    "tools/run_permission.py": "a90e8d330a12bae53f8842584aa6c6354d6564c81f352e492f167d0500d45099",
+    "tools/permission_vectors.py": "df65b7787a7d388dc6b1bb8f77603879237a8e5ad83f9c4e181f7aca18bf86f5",
+    "evidence/advanced/vectors.csv": "da2bf052b99f7ca2ec4bb3b331aedb16dca541be2c02aab9c3f09acb892a17c8",
+    "PCB Replay.html": "448407c4cc7e54f8177c59745daad18d60b9b6c6c5aab3d9ec24bba4b772b89c",
+    "requirements.txt": "ce9892169f66e281d022ed7ecea02afaa607db103a4310e07ce8c73f55e8c7e0",
+    "static/vendor/inter-LICENSE.txt": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3",
+    "docs/compatibility/OIP-LICENSE.txt": "7df94d38c1acf252388708fa243383f1b2f22ad4e5eedb3caeaeda83c81b0e50",
+    "docs/compatibility/ControlWin/T22-direct-modbus.mp4": "c826e90f195d6cc5f8dbb3f4eaf2cf0a7a7f9ef67c08b6b7fa3e0540e314abdb",
+    "evidence/PCB-incident.mp4": "19fb686700679f4f84c1cace1a78fd01def9ff32a573aa4c92ce7e20b5499fb3",
+    "evidence/hmi/recovery-batch.mp4": "8c2f5ec93390d18dd9926dc7c5432d442094fdace6460fb8e9fc6d1f6a734bee",
+    "evidence/live/first-run.mp4": "652bf4922e322b83173c90547fe304d603b618c88e85d928929f5d8fa9264206",
+    "evidence/live/PCB-ControlWin.mp4": "046169af3cf0e03023023562df7978cc4230526ab4b9ddf63a78137328fe29c6"
+  }
+}
