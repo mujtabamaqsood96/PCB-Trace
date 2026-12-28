@@ -1,0 +1,6 @@
+Simulation enabled True
+OIP step 57 1 {'GateEye': False, 'RunBelt': True, 'ReadyBeam': True, 'ExitEye': False, 'FeedBox': False}
+Ready removed during travel ['FALSE', 'FALSE', 'TRUE', '0', '0', '0']
+OIP step 80 1 {'GateEye': False, 'RunBelt': False, 'ReadyBeam': True, 'ExitEye': False, 'FeedBox': False}
+Ready restored ['FALSE', 'FALSE', 'TRUE', '0', '0', '0']
+DONE

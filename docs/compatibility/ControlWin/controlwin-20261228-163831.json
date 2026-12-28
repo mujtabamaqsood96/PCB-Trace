@@ -1,0 +1,127 @@
+{
+  "trace": "controlwin-20261228-163831.csv",
+  "samples": 659,
+  "cycles": [
+    {
+      "carrier": 1,
+      "feed": 5.843,
+      "gate": 7.14,
+      "stop": 7.14,
+      "release": 7.656,
+      "gate_clear": 8.234,
+      "exit": 8.64,
+      "exit_clear": 9.328,
+      "hold_ms": 516.0
+    },
+    {
+      "carrier": 2,
+      "feed": 9.281,
+      "gate": 10.562,
+      "stop": 10.562,
+      "release": 11.062,
+      "gate_clear": 11.718,
+      "exit": 12.156,
+      "exit_clear": 12.75,
+      "hold_ms": 500.0
+    },
+    {
+      "carrier": 3,
+      "feed": 12.75,
+      "gate": 14.015,
+      "stop": 14.015,
+      "release": 14.5,
+      "gate_clear": 15.171,
+      "exit": 15.562,
+      "exit_clear": 16.203,
+      "hold_ms": 485.0
+    },
+    {
+      "carrier": 4,
+      "feed": 16.203,
+      "gate": 17.546,
+      "stop": 17.484,
+      "release": 18.031,
+      "gate_clear": 18.687,
+      "exit": 19.078,
+      "exit_clear": 19.75,
+      "hold_ms": 547.0
+    },
+    {
+      "carrier": 5,
+      "feed": 19.687,
+      "gate": 21.0,
+      "stop": 21.0,
+      "release": 21.484,
+      "gate_clear": 22.156,
+      "exit": 22.546,
+      "exit_clear": 23.171,
+      "hold_ms": 484.0
+    },
+    {
+      "carrier": 6,
+      "feed": 23.125,
+      "gate": 24.421,
+      "stop": 24.421,
+      "release": 24.906,
+      "gate_clear": 25.531,
+      "exit": 25.906,
+      "exit_clear": 26.578,
+      "hold_ms": 485.0
+    },
+    {
+      "carrier": 7,
+      "feed": 26.578,
+      "gate": 27.828,
+      "stop": 27.828,
+      "release": 28.312,
+      "gate_clear": 28.953,
+      "exit": 29.375,
+      "exit_clear": 30.0,
+      "hold_ms": 484.0
+    },
+    {
+      "carrier": 8,
+      "feed": 29.937,
+      "gate": 31.281,
+      "stop": 31.281,
+      "release": 31.765,
+      "gate_clear": 32.39,
+      "exit": 32.828,
+      "exit_clear": 33.453,
+      "hold_ms": 484.0
+    },
+    {
+      "carrier": 9,
+      "feed": 33.453,
+      "gate": 34.765,
+      "stop": 34.765,
+      "release": 35.25,
+      "gate_clear": 35.859,
+      "exit": 36.265,
+      "exit_clear": 36.89,
+      "hold_ms": 485.0
+    },
+    {
+      "carrier": 10,
+      "feed": 36.89,
+      "gate": 38.187,
+      "stop": 38.187,
+      "release": 38.687,
+      "gate_clear": 39.375,
+      "exit": 39.671,
+      "exit_clear": 40.312,
+      "hold_ms": 500.0
+    }
+  ],
+  "duration_from_ready_s": 34.469,
+  "median_observed_hold_ms": 485.0,
+  "final_stop_s": 40.312,
+  "final_state": [
+    4,
+    0,
+    10,
+    10,
+    10,
+    0
+  ]
+}

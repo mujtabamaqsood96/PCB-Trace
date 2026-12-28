@@ -1,0 +1,11 @@
+{
+  "mode": "external-client-to-python",
+  "port": 502,
+  "events": [],
+  "ok": false,
+  "error": "No holding-register writes received",
+  "stops": 0,
+  "releases": 0,
+  "exits": 0,
+  "writes": 0
+}

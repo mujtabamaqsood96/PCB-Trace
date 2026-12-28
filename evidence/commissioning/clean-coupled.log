@@ -1,0 +1,37 @@
+occupied 39 1.068 {'EntryEye': True} 9 -> 1
+occupied 56 1.776 {'EntryEye': False} 1 -> 9
+occupied 90 2.507 {'EntryEye': True} 9 -> 1
+occupied 107 2.975 {'EntryEye': False} 1 -> 1
+occupied 243 5.137 {'GateEye': True} 1 -> 16
+Loss at occupied gate {'Convey': 'FALSE', 'SortRun': 'FALSE', 'State': '5', 'Alarm': '22'}
+Ready restored with same physical pocket {'Alarm': '22', 'GateEye': 'TRUE', 'Passed': '0', 'Reviewed': '0', 'Entries': '2', 'State': '5', 'LockStart': 'TRUE', 'Denials': '1'}
+Recovered after removal {'Convey': 'FALSE', 'SortRun': 'FALSE', 'State': '0', 'Removed': '2'}
+production 39 0.768 {'EntryEye': True} 9 -> 1
+production 56 1.252 {'EntryEye': False} 1 -> 9
+production 90 1.969 {'EntryEye': True} 9 -> 1
+production 107 2.421 {'EntryEye': False} 1 -> 1
+production 243 4.821 {'GateEye': True} 1 -> 0
+production 260 5.101 {} 0 -> 4486
+production 291 5.636 {'GateEye': False, 'ReviewEye': True} 4486 -> 4486
+production 307 6.15 {'ReviewEye': False} 4486 -> 4486
+production 355 6.691 {} 4486 -> 4481
+production 406 7.775 {'GateEye': True} 4481 -> 8836
+production 437 8.311 {'GateEye': False, 'PassEye': True} 8836 -> 8836
+production 453 8.826 {'PassEye': False} 8836 -> 8836
+production 501 9.375 {} 8836 -> 8841
+production 535 10.079 {'EntryEye': True} 8841 -> 8833
+production 552 10.57 {'EntryEye': False} 8833 -> 8841
+production 586 11.307 {'EntryEye': True} 8841 -> 8833
+production 603 11.829 {'EntryEye': False} 8833 -> 8833
+production 739 14.312 {'GateEye': True} 8833 -> 8704
+production 756 14.636 {} 8704 -> 13188
+production 787 15.141 {'GateEye': False, 'PassEye': True} 13188 -> 13188
+production 803 15.661 {'PassEye': False} 13188 -> 13188
+production 851 16.275 {} 13188 -> 13185
+production 902 17.4 {'GateEye': True} 13185 -> 17540
+production 933 17.887 {'GateEye': False, 'PassEye': True} 17540 -> 17540
+production 949 18.402 {'PassEye': False} 17540 -> 17540
+production 997 18.936 {} 17540 -> 17536
+Completed batch {'Passed': '3', 'Reviewed': '1', 'RepeatCount': '4', 'Pocket': '4', 'Entries': '4', 'State': '6', 'StrokeCount': '4', 'Decisions': '4'}
+OIP collection {'Convey': False, 'GateEye': False, 'Feed': False, 'ReviewEye': False, 'SortSpeed': 1.8500000238418579, 'ReviewDone': 1.0, 'ReadyBeam': True, 'PassEye': False, 'PassDone': 3.0, 'EntryEye': False, 'SortRun': True}
+PASS

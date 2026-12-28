@@ -1,0 +1,1322 @@
+[
+  {
+    "step": 22, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 0.436, 
+    "reply": 9, 
+    "command": 9
+  }, 
+  {
+    "step": 39, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": true, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 0.995, 
+    "reply": 1, 
+    "command": 9
+  }, 
+  {
+    "step": 56, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 1.6679999999999999, 
+    "reply": 9, 
+    "command": 1
+  }, 
+  {
+    "step": 73, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 1.9139999999999999, 
+    "reply": 9, 
+    "command": 9
+  }, 
+  {
+    "step": 90, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": true, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 2.3639999999999999, 
+    "reply": 1, 
+    "command": 9
+  }, 
+  {
+    "step": 107, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 2.839, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 124, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 3.081, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 141, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 3.331, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 158, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 3.5790000000000002, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 175, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 3.8450000000000002, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 192, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 4.1070000000000002, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 209, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 4.3719999999999999, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 226, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 4.6260000000000003, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 243, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": true, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "occupied", 
+    "wall": 5.0940000000000003, 
+    "reply": 16, 
+    "command": 1
+  }, 
+  {
+    "step": 22, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 0.33500000000000002, 
+    "reply": 9, 
+    "command": 9
+  }, 
+  {
+    "step": 39, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": true, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 0.79000000000000004, 
+    "reply": 1, 
+    "command": 9
+  }, 
+  {
+    "step": 56, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 1.246, 
+    "reply": 9, 
+    "command": 1
+  }, 
+  {
+    "step": 73, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 1.484, 
+    "reply": 9, 
+    "command": 9
+  }, 
+  {
+    "step": 90, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": true, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 1.9430000000000001, 
+    "reply": 1, 
+    "command": 9
+  }, 
+  {
+    "step": 107, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 2.3900000000000001, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 124, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 2.6309999999999998, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 141, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 2.9199999999999999, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 158, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 3.1659999999999999, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 175, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 3.4159999999999999, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 192, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 3.6669999999999998, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 209, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 3.931, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 226, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 4.1820000000000004, 
+    "reply": 1, 
+    "command": 1
+  }, 
+  {
+    "step": 243, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": true, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 4.641, 
+    "reply": 0, 
+    "command": 1
+  }, 
+  {
+    "step": 260, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": true, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 4.8940000000000001, 
+    "reply": 4486, 
+    "command": 0
+  }, 
+  {
+    "step": 291, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": true, 
+      "SortSpeed": -1.8500000238418579, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 5.4089999999999998, 
+    "reply": 4486, 
+    "command": 4486
+  }, 
+  {
+    "step": 307, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": -1.8500000238418579, 
+      "ReviewDone": 0.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 5.8769999999999998, 
+    "reply": 4486, 
+    "command": 4486
+  }, 
+  {
+    "step": 331, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": -1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 6.1310000000000002, 
+    "reply": 4486, 
+    "command": 4486
+  }, 
+  {
+    "step": 355, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": -1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 6.3929999999999998, 
+    "reply": 4481, 
+    "command": 4486
+  }, 
+  {
+    "step": 372, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 6.6550000000000002, 
+    "reply": 4481, 
+    "command": 4481
+  }, 
+  {
+    "step": 389, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 6.9340000000000002, 
+    "reply": 4481, 
+    "command": 4481
+  }, 
+  {
+    "step": 406, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": true, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 7.4089999999999998, 
+    "reply": 8836, 
+    "command": 4481
+  }, 
+  {
+    "step": 437, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": true, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 7.9169999999999998, 
+    "reply": 8836, 
+    "command": 8836
+  }, 
+  {
+    "step": 453, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 0.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 8.4130000000000003, 
+    "reply": 8836, 
+    "command": 8836
+  }, 
+  {
+    "step": 477, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 8.6980000000000004, 
+    "reply": 8836, 
+    "command": 8836
+  }, 
+  {
+    "step": 501, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 8.9740000000000002, 
+    "reply": 8841, 
+    "command": 8836
+  }, 
+  {
+    "step": 518, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 9.2650000000000006, 
+    "reply": 8841, 
+    "command": 8841
+  }, 
+  {
+    "step": 535, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": true, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 9.7390000000000008, 
+    "reply": 8833, 
+    "command": 8841
+  }, 
+  {
+    "step": 552, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 10.225, 
+    "reply": 8841, 
+    "command": 8833
+  }, 
+  {
+    "step": 569, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 10.487, 
+    "reply": 8841, 
+    "command": 8841
+  }, 
+  {
+    "step": 586, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": true, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": true, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 10.974, 
+    "reply": 8833, 
+    "command": 8841
+  }, 
+  {
+    "step": 603, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 11.442, 
+    "reply": 8833, 
+    "command": 8833
+  }, 
+  {
+    "step": 620, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 11.718, 
+    "reply": 8833, 
+    "command": 8833
+  }, 
+  {
+    "step": 637, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 11.987, 
+    "reply": 8833, 
+    "command": 8833
+  }, 
+  {
+    "step": 654, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 12.273, 
+    "reply": 8833, 
+    "command": 8833
+  }, 
+  {
+    "step": 671, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 12.550000000000001, 
+    "reply": 8833, 
+    "command": 8833
+  }, 
+  {
+    "step": 688, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 12.824999999999999, 
+    "reply": 8833, 
+    "command": 8833
+  }, 
+  {
+    "step": 705, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 13.102, 
+    "reply": 8833, 
+    "command": 8833
+  }, 
+  {
+    "step": 722, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 13.355, 
+    "reply": 8833, 
+    "command": 8833
+  }, 
+  {
+    "step": 739, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": true, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 13.832000000000001, 
+    "reply": 8704, 
+    "command": 8833
+  }, 
+  {
+    "step": 756, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": true, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 14.102, 
+    "reply": 13188, 
+    "command": 8704
+  }, 
+  {
+    "step": 787, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": true, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 14.577999999999999, 
+    "reply": 13188, 
+    "command": 13188
+  }, 
+  {
+    "step": 803, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 1.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 15.055, 
+    "reply": 13188, 
+    "command": 13188
+  }, 
+  {
+    "step": 827, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 2.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 15.35, 
+    "reply": 13188, 
+    "command": 13188
+  }, 
+  {
+    "step": 851, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 2.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 15.648, 
+    "reply": 13185, 
+    "command": 13188
+  }, 
+  {
+    "step": 868, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 2.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 15.923, 
+    "reply": 13185, 
+    "command": 13185
+  }, 
+  {
+    "step": 885, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 2.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 16.206, 
+    "reply": 13185, 
+    "command": 13185
+  }, 
+  {
+    "step": 902, 
+    "tags": {
+      "Convey": true, 
+      "GateEye": true, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 0.0, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 2.0, 
+      "EntryEye": false, 
+      "SortRun": false
+    }, 
+    "case": "production", 
+    "wall": 16.707999999999998, 
+    "reply": 17540, 
+    "command": 13185
+  }, 
+  {
+    "step": 933, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": true, 
+      "PassDone": 2.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 17.204999999999998, 
+    "reply": 17540, 
+    "command": 17540
+  }, 
+  {
+    "step": 949, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 2.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 17.693999999999999, 
+    "reply": 17540, 
+    "command": 17540
+  }, 
+  {
+    "step": 973, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 3.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 17.995000000000001, 
+    "reply": 17540, 
+    "command": 17540
+  }, 
+  {
+    "step": 997, 
+    "tags": {
+      "Convey": false, 
+      "GateEye": false, 
+      "Feed": false, 
+      "ReviewEye": false, 
+      "SortSpeed": 1.8500000238418579, 
+      "ReviewDone": 1.0, 
+      "ReadyBeam": true, 
+      "PassEye": false, 
+      "PassDone": 3.0, 
+      "EntryEye": false, 
+      "SortRun": true
+    }, 
+    "case": "production", 
+    "wall": 18.294, 
+    "reply": 17536, 
+    "command": 17540
+  }
+]

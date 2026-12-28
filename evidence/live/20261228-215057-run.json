@@ -1,0 +1,67 @@
+{
+  "file": "20261228-215057-run.csv",
+  "samples": 264,
+  "duration_ms": 15515,
+  "median_gap_ms": 62.0,
+  "max_gap_ms": 140,
+  "results": [
+    42,
+    41,
+    44,
+    43
+  ],
+  "carriers": [
+    {
+      "id": 41,
+      "entry_ms": 579,
+      "gate_ms": 4063,
+      "command_ms": 4375,
+      "measured_hold_ms": 312,
+      "plc_hold_ms": 309,
+      "reference_ms": 300,
+      "speed": -1.85,
+      "route": "REVIEW",
+      "exit_ms": 4907,
+      "count_ms": 4969
+    },
+    {
+      "id": 42,
+      "entry_ms": 1563,
+      "gate_ms": 6672,
+      "command_ms": 6672,
+      "measured_hold_ms": 0,
+      "plc_hold_ms": 0,
+      "reference_ms": 0,
+      "speed": 1.85,
+      "route": "PASS",
+      "exit_ms": 7266,
+      "count_ms": 7266
+    },
+    {
+      "id": 43,
+      "entry_ms": 8391,
+      "gate_ms": 11907,
+      "command_ms": 12250,
+      "measured_hold_ms": 343,
+      "plc_hold_ms": 305,
+      "reference_ms": 300,
+      "speed": 1.85,
+      "route": "PASS",
+      "exit_ms": 12719,
+      "count_ms": 12766
+    },
+    {
+      "id": 44,
+      "entry_ms": 9266,
+      "gate_ms": 14422,
+      "command_ms": 14422,
+      "measured_hold_ms": 0,
+      "plc_hold_ms": 0,
+      "reference_ms": 0,
+      "speed": 1.85,
+      "route": "PASS",
+      "exit_ms": 14969,
+      "count_ms": 15016
+    }
+  ]
+}

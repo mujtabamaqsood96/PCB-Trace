@@ -1,0 +1,3 @@
+pytest==8.3.5
+playwright==1.66.1
+pyModbusTCP==0.3.0

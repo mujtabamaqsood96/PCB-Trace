@@ -1,0 +1,4 @@
+step,empty,Spawned,Epoch,Entries,EntryEye,GateEye,PassEye,ReviewEye,State,GateID,LastResult,LastVerdict,SelectedID,WaitMs,Decisions,SortSpeed,Convey,Feed,Passed,Reviewed,PassDone,ReviewDone,Alarm,Acked,Checked,Denials,Removed
+70,False,1.0,1.0,0.0,False,False,False,False,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,False,0.0,0.0,0.0,0.0,24.0,False,False,0.0,0.0
+155,False,1.0,1.0,0.0,False,False,False,False,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,False,0.0,0.0,0.0,0.0,24.0,True,False,1.0,0.0
+1620,False,1.0,1.0,0.0,False,False,False,False,5.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,False,False,0.0,0.0,0.0,0.0,24.0,True,False,1.0,0.0

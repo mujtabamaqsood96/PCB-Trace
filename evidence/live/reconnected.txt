@@ -1,0 +1,11 @@
+2026-12-28T21:52:18
+  TCP    0.0.0.0:502            0.0.0.0:0              LISTENING       13080
+  TCP    127.0.0.1:502          127.0.0.1:3823         ESTABLISHED     13080
+  TCP    127.0.0.1:3823         127.0.0.1:502          ESTABLISHED     48964
+
+Name                     Id
+----                     --
+CODESYSControlService 13080
+Open Industry Project 48964
+
+

@@ -1,0 +1,39 @@
+{
+  "mode": "CODESYS IDE simulation + OIP headless, scripted I/O",
+  "carriers": [
+    {
+      "token": 41,
+      "entry_step": 39,
+      "gate_step": 243,
+      "command_step": 260,
+      "route": "review",
+      "exit_step": 291
+    },
+    {
+      "token": 42,
+      "entry_step": 90,
+      "gate_step": 406,
+      "command_step": 406,
+      "route": "pass",
+      "exit_step": 437
+    },
+    {
+      "token": 43,
+      "entry_step": 535,
+      "gate_step": 739,
+      "command_step": 756,
+      "route": "pass",
+      "exit_step": 787
+    },
+    {
+      "token": 44,
+      "entry_step": 586,
+      "gate_step": 902,
+      "command_step": 902,
+      "route": "pass",
+      "exit_step": 933
+    }
+  ],
+  "blocked_repeats": 4,
+  "sorter_starts": 4
+}

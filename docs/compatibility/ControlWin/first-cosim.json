@@ -1,0 +1,2562 @@
+{
+  "ok": true, 
+  "results": {
+    "Exits": "10", 
+    "Blocked": "FALSE", 
+    "RunBelt": "FALSE", 
+    "Stops": "10", 
+    "Releases": "10", 
+    "FeedBox": "FALSE"
+  }, 
+  "mode": "OIP headless and CODESYS IDE simulation via scripted I/O", 
+  "trace": [
+    {
+      "step": 11, 
+      "world": 1761122269, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 0.36499999999999999, 
+      "exits": 0
+    }, 
+    {
+      "step": 22, 
+      "world": 1391313905, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 0.57399999999999995, 
+      "exits": 0
+    }, 
+    {
+      "step": 33, 
+      "world": 618015038, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 0.77700000000000002, 
+      "exits": 0
+    }, 
+    {
+      "step": 44, 
+      "world": -183982022, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 0.96799999999999997, 
+      "exits": 0
+    }, 
+    {
+      "step": 55, 
+      "world": 144236410, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 1.181, 
+      "exits": 0
+    }, 
+    {
+      "step": 66, 
+      "world": 386948395, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 1.385, 
+      "exits": 0
+    }, 
+    {
+      "step": 77, 
+      "world": -754047790, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 1.5860000000000001, 
+      "exits": 0
+    }, 
+    {
+      "step": 88, 
+      "world": 353480950, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 1.7889999999999999, 
+      "exits": 0
+    }, 
+    {
+      "step": 99, 
+      "world": 1014788992, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 1.9910000000000001, 
+      "exits": 0
+    }, 
+    {
+      "step": 110, 
+      "world": -908955697, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 2.2029999999999998, 
+      "exits": 0
+    }, 
+    {
+      "step": 121, 
+      "world": 1281431543, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 2.4060000000000001, 
+      "exits": 0
+    }, 
+    {
+      "step": 132, 
+      "world": -66440950, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 2.6120000000000001, 
+      "exits": 0
+    }, 
+    {
+      "step": 143, 
+      "world": 289212363, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 2.8079999999999998, 
+      "exits": 0
+    }, 
+    {
+      "step": 154, 
+      "world": -1642543265, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 3.008, 
+      "exits": 0
+    }, 
+    {
+      "step": 165, 
+      "world": -558918541, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 3.2090000000000001, 
+      "exits": 0
+    }, 
+    {
+      "step": 176, 
+      "world": 1337996949, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 3.4209999999999998, 
+      "exits": 0
+    }, 
+    {
+      "step": 187, 
+      "world": -394834174, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 3.6230000000000002, 
+      "exits": 0
+    }, 
+    {
+      "step": 198, 
+      "world": 1755948640, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 3.8239999999999998, 
+      "exits": 0
+    }, 
+    {
+      "step": 209, 
+      "world": -969047999, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 4.0250000000000004, 
+      "exits": 1
+    }, 
+    {
+      "step": 220, 
+      "world": 1306348992, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 4.2270000000000003, 
+      "exits": 1
+    }, 
+    {
+      "step": 231, 
+      "world": -176904285, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 4.4290000000000003, 
+      "exits": 1
+    }, 
+    {
+      "step": 242, 
+      "world": -2005792231, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 4.6319999999999997, 
+      "exits": 1
+    }, 
+    {
+      "step": 253, 
+      "world": -1775331755, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 4.8319999999999999, 
+      "exits": 1
+    }, 
+    {
+      "step": 264, 
+      "world": -77160508, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 5.0350000000000001, 
+      "exits": 1
+    }, 
+    {
+      "step": 275, 
+      "world": 1818893081, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 5.2469999999999999, 
+      "exits": 1
+    }, 
+    {
+      "step": 286, 
+      "world": 69255953, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 5.6420000000000003, 
+      "exits": 1
+    }, 
+    {
+      "step": 297, 
+      "world": 2067173910, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 5.8419999999999996, 
+      "exits": 1
+    }, 
+    {
+      "step": 308, 
+      "world": 2085492955, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 6.0529999999999999, 
+      "exits": 1
+    }, 
+    {
+      "step": 319, 
+      "world": 864307085, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 6.2469999999999999, 
+      "exits": 1
+    }, 
+    {
+      "step": 330, 
+      "world": -67074744, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 6.4580000000000002, 
+      "exits": 1
+    }, 
+    {
+      "step": 341, 
+      "world": -1389291614, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 6.6619999999999999, 
+      "exits": 1
+    }, 
+    {
+      "step": 352, 
+      "world": 476772976, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 6.8609999999999998, 
+      "exits": 1
+    }, 
+    {
+      "step": 363, 
+      "world": -1170450114, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 7.0620000000000003, 
+      "exits": 1
+    }, 
+    {
+      "step": 374, 
+      "world": -737210485, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 7.2610000000000001, 
+      "exits": 1
+    }, 
+    {
+      "step": 385, 
+      "world": -1075301633, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 7.4630000000000001, 
+      "exits": 1
+    }, 
+    {
+      "step": 396, 
+      "world": 1153899325, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 7.6660000000000004, 
+      "exits": 1
+    }, 
+    {
+      "step": 407, 
+      "world": -713230906, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 7.8680000000000003, 
+      "exits": 2
+    }, 
+    {
+      "step": 418, 
+      "world": 2092517721, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 8.0709999999999997, 
+      "exits": 2
+    }, 
+    {
+      "step": 429, 
+      "world": -626054268, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 8.2840000000000007, 
+      "exits": 2
+    }, 
+    {
+      "step": 440, 
+      "world": 954898150, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 8.4770000000000003, 
+      "exits": 2
+    }, 
+    {
+      "step": 451, 
+      "world": 387996994, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 8.6790000000000003, 
+      "exits": 2
+    }, 
+    {
+      "step": 462, 
+      "world": -1580961945, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 8.8940000000000001, 
+      "exits": 2
+    }, 
+    {
+      "step": 473, 
+      "world": -1913532534, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 9.0960000000000001, 
+      "exits": 2
+    }, 
+    {
+      "step": 484, 
+      "world": 100293377, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 9.3040000000000003, 
+      "exits": 2
+    }, 
+    {
+      "step": 495, 
+      "world": -1646400901, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 9.5069999999999997, 
+      "exits": 2
+    }, 
+    {
+      "step": 506, 
+      "world": -547197890, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 9.7089999999999996, 
+      "exits": 2
+    }, 
+    {
+      "step": 517, 
+      "world": 1229802006, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 9.9130000000000003, 
+      "exits": 2
+    }, 
+    {
+      "step": 528, 
+      "world": 193800853, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 10.115, 
+      "exits": 2
+    }, 
+    {
+      "step": 539, 
+      "world": -1597154666, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 10.316000000000001, 
+      "exits": 2
+    }, 
+    {
+      "step": 550, 
+      "world": 1901128042, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 10.516999999999999, 
+      "exits": 2
+    }, 
+    {
+      "step": 561, 
+      "world": 2028105050, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 10.718999999999999, 
+      "exits": 2
+    }, 
+    {
+      "step": 572, 
+      "world": -1674762061, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 10.920999999999999, 
+      "exits": 2
+    }, 
+    {
+      "step": 583, 
+      "world": -1934100928, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 11.122999999999999, 
+      "exits": 2
+    }, 
+    {
+      "step": 594, 
+      "world": -1256880341, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 11.324, 
+      "exits": 2
+    }, 
+    {
+      "step": 605, 
+      "world": 95374573, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 11.526, 
+      "exits": 3
+    }, 
+    {
+      "step": 616, 
+      "world": 627103381, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 11.727, 
+      "exits": 3
+    }, 
+    {
+      "step": 627, 
+      "world": 554757516, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 11.94, 
+      "exits": 3
+    }, 
+    {
+      "step": 638, 
+      "world": -1665893976, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 12.143000000000001, 
+      "exits": 3
+    }, 
+    {
+      "step": 649, 
+      "world": -2093228253, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 12.343, 
+      "exits": 3
+    }, 
+    {
+      "step": 660, 
+      "world": 427899409, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 12.544, 
+      "exits": 3
+    }, 
+    {
+      "step": 671, 
+      "world": -261246547, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 12.744, 
+      "exits": 3
+    }, 
+    {
+      "step": 682, 
+      "world": 874603636, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 12.946999999999999, 
+      "exits": 3
+    }, 
+    {
+      "step": 693, 
+      "world": -2077818458, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 13.15, 
+      "exits": 3
+    }, 
+    {
+      "step": 704, 
+      "world": -217267150, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 13.35, 
+      "exits": 3
+    }, 
+    {
+      "step": 715, 
+      "world": -1216587375, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 13.563000000000001, 
+      "exits": 3
+    }, 
+    {
+      "step": 726, 
+      "world": 6840208, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 13.763999999999999, 
+      "exits": 3
+    }, 
+    {
+      "step": 737, 
+      "world": -559947169, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 13.965999999999999, 
+      "exits": 3
+    }, 
+    {
+      "step": 748, 
+      "world": 2001124360, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 14.167999999999999, 
+      "exits": 3
+    }, 
+    {
+      "step": 759, 
+      "world": 1120051832, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 14.369999999999999, 
+      "exits": 3
+    }, 
+    {
+      "step": 770, 
+      "world": -190098573, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 14.57, 
+      "exits": 3
+    }, 
+    {
+      "step": 781, 
+      "world": 771815517, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 14.773999999999999, 
+      "exits": 3
+    }, 
+    {
+      "step": 792, 
+      "world": -2087136016, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 14.974, 
+      "exits": 3
+    }, 
+    {
+      "step": 803, 
+      "world": -1406253789, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 15.176, 
+      "exits": 4
+    }, 
+    {
+      "step": 814, 
+      "world": -1107239999, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 15.375999999999999, 
+      "exits": 4
+    }, 
+    {
+      "step": 825, 
+      "world": -697414384, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 15.579000000000001, 
+      "exits": 4
+    }, 
+    {
+      "step": 836, 
+      "world": -2050352718, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 15.784000000000001, 
+      "exits": 4
+    }, 
+    {
+      "step": 847, 
+      "world": 149539284, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 15.987, 
+      "exits": 4
+    }, 
+    {
+      "step": 858, 
+      "world": 1644602707, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 16.190000000000001, 
+      "exits": 4
+    }, 
+    {
+      "step": 869, 
+      "world": -611521524, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 16.401, 
+      "exits": 4
+    }, 
+    {
+      "step": 880, 
+      "world": -832182282, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 16.602, 
+      "exits": 4
+    }, 
+    {
+      "step": 891, 
+      "world": -680549972, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 16.806000000000001, 
+      "exits": 4
+    }, 
+    {
+      "step": 902, 
+      "world": -509985232, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 17.007999999999999, 
+      "exits": 4
+    }, 
+    {
+      "step": 913, 
+      "world": 1821378531, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 17.209, 
+      "exits": 4
+    }, 
+    {
+      "step": 924, 
+      "world": -1492595817, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 17.402000000000001, 
+      "exits": 4
+    }, 
+    {
+      "step": 935, 
+      "world": -1902254621, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 17.603999999999999, 
+      "exits": 4
+    }, 
+    {
+      "step": 946, 
+      "world": 849110919, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 17.815000000000001, 
+      "exits": 4
+    }, 
+    {
+      "step": 957, 
+      "world": -1692261651, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 18.015999999999998, 
+      "exits": 4
+    }, 
+    {
+      "step": 968, 
+      "world": -2112498064, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 18.228999999999999, 
+      "exits": 4
+    }, 
+    {
+      "step": 979, 
+      "world": 838888495, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 18.431000000000001, 
+      "exits": 4
+    }, 
+    {
+      "step": 990, 
+      "world": 501112163, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 18.638000000000002, 
+      "exits": 4
+    }, 
+    {
+      "step": 1001, 
+      "world": 2098073561, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 18.844999999999999, 
+      "exits": 5
+    }, 
+    {
+      "step": 1012, 
+      "world": 1171745930, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 19.036000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1023, 
+      "world": 2011653942, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 19.245000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1034, 
+      "world": 992764332, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 19.446000000000002, 
+      "exits": 5
+    }, 
+    {
+      "step": 1045, 
+      "world": 1845536942, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 19.648, 
+      "exits": 5
+    }, 
+    {
+      "step": 1056, 
+      "world": -646657469, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 19.852, 
+      "exits": 5
+    }, 
+    {
+      "step": 1067, 
+      "world": 1535712628, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 20.061, 
+      "exits": 5
+    }, 
+    {
+      "step": 1078, 
+      "world": 1596603222, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 20.265000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1089, 
+      "world": 1966461479, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 20.466000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1100, 
+      "world": 1594906748, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 20.670000000000002, 
+      "exits": 5
+    }, 
+    {
+      "step": 1111, 
+      "world": -769899495, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 20.873000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1122, 
+      "world": -1265529433, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 21.076000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1133, 
+      "world": -2062608951, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 21.277000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1144, 
+      "world": 799847886, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 21.478999999999999, 
+      "exits": 5
+    }, 
+    {
+      "step": 1155, 
+      "world": 1045184414, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 21.684999999999999, 
+      "exits": 5
+    }, 
+    {
+      "step": 1166, 
+      "world": -520473135, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 21.885000000000002, 
+      "exits": 5
+    }, 
+    {
+      "step": 1177, 
+      "world": -1974210313, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 22.085000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1188, 
+      "world": 509557037, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 22.306000000000001, 
+      "exits": 5
+    }, 
+    {
+      "step": 1199, 
+      "world": -309758707, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 22.506, 
+      "exits": 6
+    }, 
+    {
+      "step": 1210, 
+      "world": 442940595, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 22.716999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1221, 
+      "world": 196660011, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 22.920999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1232, 
+      "world": -1987013242, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 23.134, 
+      "exits": 6
+    }, 
+    {
+      "step": 1243, 
+      "world": -1327017067, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 23.335000000000001, 
+      "exits": 6
+    }, 
+    {
+      "step": 1254, 
+      "world": 796892816, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 23.533999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1265, 
+      "world": 2053536259, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 23.739999999999998, 
+      "exits": 6
+    }, 
+    {
+      "step": 1276, 
+      "world": 2078033891, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 23.940999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1287, 
+      "world": -1547917870, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 24.141999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1298, 
+      "world": -1430007130, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 24.343, 
+      "exits": 6
+    }, 
+    {
+      "step": 1309, 
+      "world": 54798549, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 24.545999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1320, 
+      "world": -875447610, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 24.745999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1331, 
+      "world": 1081124775, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 24.956, 
+      "exits": 6
+    }, 
+    {
+      "step": 1342, 
+      "world": 1579968566, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 25.158999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1353, 
+      "world": -1344536151, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 25.359999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1364, 
+      "world": -545572661, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 25.561, 
+      "exits": 6
+    }, 
+    {
+      "step": 1375, 
+      "world": -655038125, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 25.763999999999999, 
+      "exits": 6
+    }, 
+    {
+      "step": 1386, 
+      "world": 1051901717, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 25.965, 
+      "exits": 6
+    }, 
+    {
+      "step": 1397, 
+      "world": 149201099, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 26.169, 
+      "exits": 7
+    }, 
+    {
+      "step": 1408, 
+      "world": 1206646889, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 26.369, 
+      "exits": 7
+    }, 
+    {
+      "step": 1419, 
+      "world": 1083750587, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 26.573, 
+      "exits": 7
+    }, 
+    {
+      "step": 1430, 
+      "world": 656961798, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 26.774999999999999, 
+      "exits": 7
+    }, 
+    {
+      "step": 1441, 
+      "world": -723357656, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 26.978000000000002, 
+      "exits": 7
+    }, 
+    {
+      "step": 1452, 
+      "world": 231690201, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 27.187999999999999, 
+      "exits": 7
+    }, 
+    {
+      "step": 1463, 
+      "world": -1546500936, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 27.388000000000002, 
+      "exits": 7
+    }, 
+    {
+      "step": 1474, 
+      "world": 989144932, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 27.591000000000001, 
+      "exits": 7
+    }, 
+    {
+      "step": 1485, 
+      "world": -931816010, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 27.792000000000002, 
+      "exits": 7
+    }, 
+    {
+      "step": 1496, 
+      "world": -1783800506, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 27.994, 
+      "exits": 7
+    }, 
+    {
+      "step": 1507, 
+      "world": 926100161, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 28.202000000000002, 
+      "exits": 7
+    }, 
+    {
+      "step": 1518, 
+      "world": -1891429465, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 28.405999999999999, 
+      "exits": 7
+    }, 
+    {
+      "step": 1529, 
+      "world": 1792608819, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 28.599, 
+      "exits": 7
+    }, 
+    {
+      "step": 1540, 
+      "world": -1749396376, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 28.802, 
+      "exits": 7
+    }, 
+    {
+      "step": 1551, 
+      "world": 248855545, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 29.012, 
+      "exits": 7
+    }, 
+    {
+      "step": 1562, 
+      "world": -1645847421, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 29.213999999999999, 
+      "exits": 7
+    }, 
+    {
+      "step": 1573, 
+      "world": -2035141710, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 29.414000000000001, 
+      "exits": 7
+    }, 
+    {
+      "step": 1584, 
+      "world": 963301641, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 29.614999999999998, 
+      "exits": 7
+    }, 
+    {
+      "step": 1595, 
+      "world": -1451404417, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 29.818999999999999, 
+      "exits": 8
+    }, 
+    {
+      "step": 1606, 
+      "world": 1569171234, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 30.024000000000001, 
+      "exits": 8
+    }, 
+    {
+      "step": 1617, 
+      "world": -582084250, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 30.227, 
+      "exits": 8
+    }, 
+    {
+      "step": 1628, 
+      "world": 1412295894, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 30.437999999999999, 
+      "exits": 8
+    }, 
+    {
+      "step": 1639, 
+      "world": 542938646, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 30.640999999999998, 
+      "exits": 8
+    }, 
+    {
+      "step": 1650, 
+      "world": 2099375331, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 30.832999999999998, 
+      "exits": 8
+    }, 
+    {
+      "step": 1661, 
+      "world": 2117649880, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 31.042000000000002, 
+      "exits": 8
+    }, 
+    {
+      "step": 1672, 
+      "world": 806879156, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 31.244, 
+      "exits": 8
+    }, 
+    {
+      "step": 1683, 
+      "world": -377117720, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 31.449999999999999, 
+      "exits": 8
+    }, 
+    {
+      "step": 1694, 
+      "world": -269767047, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 31.643999999999998, 
+      "exits": 8
+    }, 
+    {
+      "step": 1705, 
+      "world": 1241377577, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 31.841999999999999, 
+      "exits": 8
+    }, 
+    {
+      "step": 1716, 
+      "world": -1308155545, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 32.048000000000002, 
+      "exits": 8
+    }, 
+    {
+      "step": 1727, 
+      "world": 2026458775, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 32.25, 
+      "exits": 8
+    }, 
+    {
+      "step": 1738, 
+      "world": 1171526546, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 32.453000000000003, 
+      "exits": 8
+    }, 
+    {
+      "step": 1749, 
+      "world": 330378226, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 32.655000000000001, 
+      "exits": 8
+    }, 
+    {
+      "step": 1760, 
+      "world": -1186056673, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 32.857999999999997, 
+      "exits": 8
+    }, 
+    {
+      "step": 1771, 
+      "world": 1734374591, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 33.060000000000002, 
+      "exits": 8
+    }, 
+    {
+      "step": 1782, 
+      "world": -821240000, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 33.271000000000001, 
+      "exits": 8
+    }, 
+    {
+      "step": 1793, 
+      "world": 739259009, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 33.462000000000003, 
+      "exits": 8
+    }, 
+    {
+      "step": 1804, 
+      "world": -1219834718, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 3, 
+      "t": 33.665999999999997, 
+      "exits": 9
+    }, 
+    {
+      "step": 1815, 
+      "world": -1059327770, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 3, 
+      "t": 33.878999999999998, 
+      "exits": 9
+    }, 
+    {
+      "step": 1826, 
+      "world": 643215256, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": true
+      }, 
+      "cmd": 1, 
+      "t": 34.079000000000001, 
+      "exits": 9
+    }, 
+    {
+      "step": 1837, 
+      "world": -1522704440, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 34.270000000000003, 
+      "exits": 9
+    }, 
+    {
+      "step": 1848, 
+      "world": -814008898, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 34.475000000000001, 
+      "exits": 9
+    }, 
+    {
+      "step": 1859, 
+      "world": -471459690, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 34.674999999999997, 
+      "exits": 9
+    }, 
+    {
+      "step": 1870, 
+      "world": 548796293, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 34.881, 
+      "exits": 9
+    }, 
+    {
+      "step": 1881, 
+      "world": -1144860559, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 35.082000000000001, 
+      "exits": 9
+    }, 
+    {
+      "step": 1892, 
+      "world": 78560219, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 35.284999999999997, 
+      "exits": 9
+    }, 
+    {
+      "step": 1903, 
+      "world": -216189843, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": false, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 35.487000000000002, 
+      "exits": 9
+    }, 
+    {
+      "step": 1914, 
+      "world": 1234133287, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 35.698999999999998, 
+      "exits": 9
+    }, 
+    {
+      "step": 1925, 
+      "world": 840881235, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 35.901000000000003, 
+      "exits": 9
+    }, 
+    {
+      "step": 1936, 
+      "world": -808165030, 
+      "tags": {
+        "GateEye": true, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 36.100999999999999, 
+      "exits": 9
+    }, 
+    {
+      "step": 1947, 
+      "world": 1696485637, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 36.304000000000002, 
+      "exits": 9
+    }, 
+    {
+      "step": 1958, 
+      "world": 995597589, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 36.508000000000003, 
+      "exits": 9
+    }, 
+    {
+      "step": 1969, 
+      "world": -1060496729, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 36.701000000000001, 
+      "exits": 9
+    }, 
+    {
+      "step": 1980, 
+      "world": 1076537535, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 36.902999999999999, 
+      "exits": 9
+    }, 
+    {
+      "step": 1991, 
+      "world": 1830157925, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": true, 
+        "FeedBox": false
+      }, 
+      "cmd": 1, 
+      "t": 37.106000000000002, 
+      "exits": 9
+    }, 
+    {
+      "step": 2002, 
+      "world": 297107659, 
+      "tags": {
+        "GateEye": false, 
+        "RunBelt": true, 
+        "ReadyBeam": true, 
+        "ExitEye": false, 
+        "FeedBox": false
+      }, 
+      "cmd": 0, 
+      "t": 37.310000000000002, 
+      "exits": 10
+    }
+  ]
+}

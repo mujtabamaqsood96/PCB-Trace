@@ -1,0 +1,9 @@
+step,empty,Epoch,Entries,EntryEye,GateEye,PassEye,ReviewEye,State,GateID,LastResult,LastVerdict,SelectedID,WaitMs,Decisions,SortSpeed,Convey,Feed,Passed,Reviewed,PassDone,ReviewDone,Alarm,Acked,Checked,Denials,Removed
+100,False,1.0,2.0,True,False,False,False,1.0,0.0,42.0,1.0,0.0,0.0,0.0,0.0,True,False,0.0,0.0,0.0,0.0,0.0,False,False,0.0,0.0
+240,False,1.0,2.0,False,True,False,False,2.0,41.0,42.0,1.0,0.0,100.0,0.0,0.0,False,False,0.0,0.0,0.0,0.0,0.0,False,False,0.0,0.0
+270,False,1.0,2.0,False,True,False,False,3.0,41.0,41.0,2.0,41.0,300.0,1.0,0.0,False,False,0.0,0.0,0.0,0.0,0.0,False,False,0.0,0.0
+310,False,1.0,2.0,False,True,False,False,5.0,41.0,41.0,2.0,41.0,300.0,1.0,0.0,False,False,0.0,0.0,0.0,0.0,21.0,False,False,0.0,0.0
+360,False,1.0,2.0,False,True,False,False,5.0,41.0,41.0,2.0,41.0,300.0,1.0,0.0,False,False,0.0,0.0,0.0,0.0,21.0,True,False,0.0,0.0
+390,False,1.0,2.0,False,True,False,False,5.0,41.0,41.0,2.0,41.0,300.0,1.0,0.0,False,False,0.0,0.0,0.0,0.0,21.0,True,False,1.0,0.0
+450,False,1.0,2.0,False,True,False,False,5.0,41.0,41.0,2.0,41.0,300.0,1.0,0.0,False,False,0.0,0.0,0.0,0.0,21.0,True,False,1.0,0.0
+650,False,1.0,2.0,False,True,False,False,5.0,41.0,41.0,2.0,41.0,300.0,1.0,0.0,False,False,0.0,0.0,0.0,0.0,21.0,True,False,1.0,0.0

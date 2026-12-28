@@ -1,0 +1,111 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Trace / 041 • PCB inspection</title>
+<!-- __LICENSE__ -->
+<style>
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,__FONT__)}
+*{box-sizing:border-box}body{background:#f2f3f0;color:#16272f;margin:0;font:14px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1280px;margin:auto;padding:0 3% 40px}header,.row,nav,.bar,.keys,.stats{display:flex;align-items:center;gap:10px}header{height:66px;border-bottom:1px solid #c9d1d2}h1{font-size:20px;letter-spacing:-.65px;margin:0}h2{font-size:23px;letter-spacing:-.7px;margin:0 0 12px}p{line-height:1.5}header b{background:#103e3b;color:#91f3d2;display:grid;place-items:center;width:34px;height:34px;border-radius:6px;font:700 16px monospace}
+small,.cap{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#526770}.badge{color:#306356;background:#d9ebe3;padding:7px 10px;border-radius:5px}.sp{flex:1}button,select,a{font:600 13px Inter,Arial;color:#213b44;background:white;text-decoration:none;padding:9px 12px;border:1px solid #cdd5d5;border-radius:6px;cursor:pointer}button:hover,select:hover,a:hover{border-color:#22846d}button.on,#play{background:#14483e;border-color:#14483e;color:white}button:disabled{opacity:.55;cursor:default}nav{padding:16px 0;flex-wrap:wrap}nav button{border-radius:5px}.stage{display:grid;grid-template-columns:2.35fr 1fr;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #1f343614;background:white}.visual{background:#11252e;color:#def0f4;display:flex;flex-direction:column;justify-content:space-between;padding:18px 21px}.visual .cap{color:#acc2cb}#clock{font:600 22px monospace;color:#a5f2d6}#plant{width:100%;display:block}.stats{font-size:13px;gap:20px;color:#b7cdd2}.stats strong{font-size:18px;margin-left:4px;color:white}aside{padding:19px 22px;min-height:320px}.facts{display:grid;grid-template-columns:1fr 1.18fr;gap:10px;margin:15px 0}.facts b{font:700 22px monospace;display:block;margin-top:5px}#note{margin:10px 0;background:#e3f3ed;border-left:3px solid #218463;padding:11px;font-size:13px;line-height:1.45}#note.warn{background:#fff1d6;border-color:#d8972f}#note.bad{background:#ffebe4;color:#9c2c20;border-color:#be3325}.meta{font:12px monospace;color:#526770}#truth{margin:12px 0;color:#344f56;font-size:13px}.timeline{margin:12px 0;background:white;padding:13px 19px 11px;border-radius:10px}.keys{gap:7px;flex-wrap:wrap}#play{min-width:85px}.keys button,.keys select{padding:7px 11px}.keys input{flex:1;min-width:100px;accent-color:#167559}#track{width:100%;display:block;margin-top:8px}article{margin-top:25px}table{border-collapse:collapse;width:100%;background:white;font-size:13px;margin:15px 0}td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #e1e6e4}td:first-child,th:first-child{text-align:left}th{background:#e3e9e7}tr:last-child{background:#d9ece4}.sub{color:#4e656b;line-height:1.6;font-size:13px}#plot{display:flex;align-items:center;gap:12px}#plot i{width:100px;height:10px;background:#d6e1df}#plot span{display:block;height:100%;background:#217761}#why{font-weight:650}#board{padding:6px}#evidence{font-size:12px;padding:7px}svg text{font-family:Inter,Arial,sans-serif}svg .id{font:bold 20px monospace;fill:white}svg .pcb{cursor:pointer}svg .pcb:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid #dd8b23;outline-offset:2px}
+@media(max-width:870px){.stage{grid-template-columns:1fr}aside{min-height:0}.row,header{flex-wrap:wrap;height:auto;padding:9px 0}.visual{padding:10px}.stats{gap:8px}.stats strong{font-size:14px}header a{display:none}h1{font-size:16px}#track{min-width:660px}.timeline,article{overflow:auto}.keys input{flex-basis:100%}.badge{font-size:9px}}
+</style><main>
+<header><b>41</b><h1>PCB inspection <span style="color:#72878a">/</span> Route audit</h1><span class=sp></span><small class=badge>Offline replay</small><a href="#results">Benchmark ↓</a><button id=save>Export trace ↓</button></header>
+<nav><select id=case aria-label="Incident"><option value=swap>01　Reordered results</option><option value=good>02　Late good board</option><option value=false>03　False PASS</option></select><span class=sp></span><button data-p=A>A　Arrival order</button><button data-p=B>B　Match now</button><button data-p=C>C　Wait up to 500 ms</button></nav>
+<div class=stage><section class=visual><div class=bar><span class=cap id=status>PAUSED</span><span class=sp></span><span class=cap>Simulation time</span><strong id=clock></strong></div>
+<svg id=plant viewBox="0 0 800 242" role=img aria-label="Three inspection zones feeding one gate and two exits">
+<defs><pattern id=grid width=18 height=18 patternUnits=userSpaceOnUse><circle cx=2 cy=2 r=1 fill="#33505a" /></pattern><pattern id=rollers width=17 height=12 patternUnits=userSpaceOnUse><rect width=15 height=12 rx=2 fill="#3b545e" /></pattern>
+<g id=pcb><path d="M-54 -31h108v65h-108z" fill="#0c463d" /><rect x=-54 y=-34 width=108 height=64 rx=5 fill="#087660" stroke="#56d8ad" stroke-width=1.5 /><path stroke="#96c896" fill=none d="M-24 -18h27l12 12h30M-28 10h28l14 11h20m-69-8v9h-10M-25-6h14l10-10h26" /><path stroke="#efbf64" stroke-width=7 stroke-dasharray="4 3" d="M-43 24h42M-41-24h36" /><path stroke="#bddfce" stroke-width=5 stroke-dasharray="2 3" d="M-38 -15h31M-38 12h31" /><rect x=-39 y=-14 width=32 height=26 rx=2 fill="#11282c" /><circle cx=-33 cy=-9 r=2 fill="#b7d3cc" /><rect x=4 y=-16 width=43 height=28 rx=3 fill="#07332e" /><rect x=20 y=18 width=25 height=6 fill="#cee5dc" /></g></defs>
+<rect width=800 height=242 fill="url(#grid)" />
+<path d="M547 120h55l69-73h102M602 120l69 73h102" stroke="#617b82" stroke-width=72 fill=none stroke-linejoin=round /><path d="M547 120h55l69-73h102M602 120l69 73h102" stroke="#2e4650" stroke-width=64 fill=none stroke-linejoin=round />
+<rect x=12 y=68 width=585 height=104 rx=9 fill="#6b838b" /><rect x=12 y=74 width=585 height=92 rx=6 fill="#233b46" /><rect x=16 y=75 width=577 height=90 fill="url(#rollers)" />
+<path d="M161 75v90M311 75v90M461 75v90" stroke="#9ab1b8" stroke-dasharray="5 4" stroke-width=2 />
+<g fill="#aec4ca" font-size=13 text-anchor=middle><text x=86 y=199>01　Admission</text><text x=236 y=199>02　Inspection</text><text x=386 y=199>03　Buffer</text><text x=536 y=199>Gate reader</text></g>
+<path d="M180 68v-28h112v28" stroke="#89a8b0" stroke-width=7 fill=none /><rect x=215 y=28 width=42 height=28 rx=6 fill="#a8bfc3" /><circle cx=236 cy=42 r=9 fill="#153943" /><circle cx=236 cy=42 r=4 fill="#68e2c5" /><path fill="#91e7d5" opacity=".14" d="M224 56h24l44 105H180z" />
+<path d="M470 60h134v120H470Z" stroke="#fac76a" fill="none" stroke-width=2 stroke-dasharray="6 4" /><path fill="#fac76a" d="M525 44h22l-11 12Z" /><text x=536 y=32 text-anchor=middle fill="#ffd984" font-weight=700 font-size=14 id=gatecaption></text>
+<g font-size=14 font-weight=700><text x=684 y=52 fill="#86e7bb">✓ PASS</text><text x=676 y=198 fill="#ffce87">◇ REVIEW</text></g><g id=motion></g></svg>
+<div class=stats>Admitted <strong id=admit></strong><span class=sp></span>Pass <strong id=pass></strong> Review <strong id=review></strong> Escapes <strong id=esc></strong></div></section>
+<aside><div class=bar><small>Board trace</small><span class=sp></span><select id=board aria-label="Selected board"><option value=41>PCB 041</option><option value=42>PCB 042</option></select></div>
+<div class=facts><div><small>Gate ID</small><b id=gate></b></div><div><small>Latest result</small><b id=msg></b></div></div>
+<div id=note><div id=why></div><div id=reason></div></div><div id=wait class=meta></div><div id=truth></div><button id=evidence>Jump to result</button></aside></div>
+<div class=timeline><div class=keys><button id=play>▶ Play</button><button id=back aria-label="Back 50 milliseconds">−50 ms</button><button id=step>+50 ms</button><button id=gatejump>Gate</button><input type=range min=0 max=90 value=60 id=seek aria-label="Simulation tick"><select id=speed aria-label="Replay speed"><option value=1>1×</option><option value=.25>0.25×</option></select><button id=restart>↺ Replay</button></div><svg viewBox="0 0 1120 96" id=track></svg></div>
+<div class=sub>Space plays or pauses. Arrow keys step 50 ms. Press 1 or 2 to select a board. Counts change on confirmed exits. The amber line links a decision to its source message.</div>
+<article id=results><div class=row><h2>What does the wait buy?</h2><span class=sp></span><select id=family aria-label="Workload family"><option value=ALL>All 100 workloads</option><option value=F0>F0　Normal</option><option value=F1>F1　Reordered</option><option value=F2>F2　Late</option><option value=F3>F3　Missing</option><option value=F4>F4　Duplicate</option></select></div>
+<div id=bench></div><div id=plot></div><p id=pair class=sub></p><p>Waiting saved 100 good boards from review across 20 reordered workloads. When results arrived after the deadline or never arrived, waiting saved none. A correct ID cannot detect a false verdict. Try incident 03.</p>
+<p class=sub>Reference simulation • 100 boards per workload • 10 seeded defects per workload • two arrival spacings • 50 ms ticks. The three policies use the same inputs. Benchmark verdicts are truthful. These stress cases do not estimate factory defect rates. The PLC and 3D simulation run separately.</p></article>
+</main><script>
+const data=__DATA__,el=id=>document.getElementById(id),set=(id,s)=>el(id).textContent=s,id=x=>x?String(x).padStart(3,'0'):'—',time=t=>(t/20).toFixed(2)+' s'
+let p='C',t=60,playing=false,base=0,start=0,preview=true
+const stream=()=>data[el('case').value][p],selected=()=>+el('board').value,bad=b=>b===41&&el('case').value!=='good'
+function render(){
+ let b=selected(),events=stream().filter(e=>e.t<=t&&!(preview&&e.t===60&&e.event==='decision')),all=k=>events.filter(e=>e.event===k),get=(k,n)=>all(k).find(e=>e.id===n),last=all('result').at(-1),d=get('decision',b),g=get('gate',b),x=get('exit',b),occupied=all('gate').find(e=>!get('exit',e.id)),exits=all('exit')
+ document.querySelectorAll('[data-p]').forEach(a=>{a.classList.toggle('on',a.dataset.p===p);a.setAttribute('aria-pressed',a.dataset.p===p)})
+ el('seek').value=t
+ set('clock',time(t));set('status',playing?'▶ Playing':preview?'Ⅱ Before decision':t===90?'■ Complete':'Ⅱ Paused')
+ set('play',playing?'Ⅱ Pause':'▶ Play')
+ set('gate',id(occupied?.id));set('gatecaption',occupied?'PCB '+id(occupied.id):'GATE')
+ set('msg',last?id(last.id)+' '+last.verdict:'—')
+ set('admit',all('admit').length);set('pass',exits.filter(e=>e.route==='PASS').length);set('review',exits.filter(e=>e.route==='REVIEW').length)
+ set('esc',exits.filter(e=>e.route==='PASS'&&bad(e.id)).length)
+ let svg=''
+ for(const a of all('admit')){
+   let z=a.id,r=get('decision',z)
+   if(get('exit',z))continue
+   let f=r?(t-r.t)/5:0,X=86+Math.min(t-a.t,60)*7.5+200*f,Y=120+73*(r?.route==='PASS'?-1:1)*f
+   svg+='<g class="pcb" onclick="selectBoard('+z+')" transform="translate('+X+','+Y+')">'+(b===z?'<rect x="-59" y="-39" width="118" height="79" rx="9" fill="none" stroke="#fff2b3" stroke-width="2" />':'')+'<use href="#pcb" /><text class="id" x="25" y="5" text-anchor="middle">'+id(z)+'</text></g>'
+ }
+ el('motion').innerHTML=svg
+ let mismatched=d?.selected&&d.selected!==b,escape=x&&x.route==='PASS'&&bad(b),missing=g&&!d&&last?.id!==b
+ el('note').className=escape?'bad':mismatched||missing?'warn':''
+ set('why',escape?'⚠ Defect escaped':d?(x?'Confirmed':'Command')+' · '+d.route:!g?'Tracking '+id(b):preview?'Would you release '+id(b)+'?':'Holding '+id(b))
+ set('reason',d?(d.selected?'Used '+id(d.selected)+' at '+time(d.received)+(mismatched?' for the wrong board.':' for '+id(b)+'.'):'No matching verdict. Sent to review.'):!g?'Waiting for this board at the gate.':missing?'The PASS belongs to '+id(last.id)+'. The gate holds '+id(b)+'.':'The matching verdict is available.')
+ set('truth',d?'Scored quality · '+(bad(b)?'Defective':'Good')+(x?'  /  Exit '+time(x.t):'  /  Exit pending'):'Quality hidden until the decision')
+ set('wait',d?'Wait '+d.wait+' ms  /  Pocket '+d.token:g?'Budget '+(p==='B'?0:Math.max(0,500-(t-g.t)*50))+' ms remaining':'No active hold')
+ el('evidence').disabled=!d||d.received==null
+ el('evidence').onclick=()=>seek(d.received)
+ let html='',labels=['Admission','Verdict','Gate','Decision','Exit'],kinds=['admit','result','gate','decision','exit'],tx=q=>124+q*10.6
+ for(let i=0;i<5;i++){
+   let y=10+19*i
+   html+='<path d="M115 '+y+'H1090" stroke="#dfe6e6" /><text font-size="11" fill="#516c76" y="'+(y+4)+'">'+labels[i]+'</text>'
+   for(let a of all(kinds[i])){
+     let X=tx(a.t),color=a.id===b?'#12634f':'#536d82'
+     html+='<g fill="'+color+'"><circle cx="'+X+'" cy="'+y+'" r="4" /><text x="'+(X+8)+'" y="'+(y+4)+'" font-size="11">'+id(a.id)+' '+(a.verdict||a.route||'')+'</text></g>'
+   }
+ }
+ if(d&&d.received!=null)html+='<path d="M'+tx(d.received)+' 29 L'+tx(d.t)+' 67" stroke="#d68c28" stroke-width="2.5" fill="none" />'
+ el('track').innerHTML=html+'<path d="M'+tx(t)+' 0v96" stroke="#0e9574" stroke-width="1.5" stroke-dasharray="3 2" />'
+}
+function selectBoard(n){el('board').value=n;render()}
+function seek(q,pre=false){playing=false;t=Math.max(0,Math.min(90,q));preview=pre;render()}
+function frame(now){
+ if(!playing)return
+ let next=base+Math.floor((now-start)*Number(el('speed').value)/50)
+ if(next!==t){t=Math.min(next,90);preview=false;if(t===90)playing=false;render()}
+ if(playing)requestAnimationFrame(frame)
+}
+function play(){
+ if(playing)return seek(t)
+ if(t===90)t=0
+ preview=false;playing=true;start=performance.now();base=t;render();requestAnimationFrame(frame)
+}
+el('play').onclick=play;el('back').onclick=()=>seek(t-1);el('step').onclick=()=>seek(t+1)
+el('speed').onchange=()=>{base=t;start=performance.now()}
+el('gatejump').onclick=()=>seek(selected()===41?60:80,selected()===41)
+el('restart').onclick=()=>{seek(0);play()}
+el('board').onchange=render;el('case').onchange=()=>{el('board').value=41;seek(60,true)}
+el('seek').oninput=e=>seek(+e.target.value)
+for(const a of document.querySelectorAll('[data-p]'))a.onclick=()=>{p=a.dataset.p;seek(t,preview)}
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();seek(t+(e.key==='ArrowLeft'?-1:1))}
+ if(e.key==='1'||e.key==='2')selectBoard(40+Number(e.key))
+}
+el('save').onclick=()=>{
+ let url=URL.createObjectURL(new Blob([JSON.stringify({mode:'offline',case:el('case').value,policy:p,tick_ms:50,events:stream()},null,2)],{type:'application/json'}))
+ let a=document.createElement('a');a.href=url;a.download='PCB-'+el('case').value+'-'+p+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function compare(){
+ let key=el('family').value,r=data.summary.filter(e=>e.family===key),pairs=data.paired[key],names=['A · Arrival order','B · Match now','C · Match and wait']
+ el('bench').innerHTML='<table><tr><th>Policy</th><th>Defects passed</th><th>Good sent to review</th><th>Wrong result used</th><th>p95 wait</th><th>Median good/min</th></tr>'+r.map((e,i)=>'<tr><td>'+names[i]+'</td><td>'+e.escaped+' / '+e.defects+'</td><td>'+e.unnecessary+' / '+(e.admitted-e.defects)+'</td><td>'+e.wrong+' / '+e.used+'</td><td>'+e.p95_wait+' ms</td><td>'+(+e.median_useful).toFixed(2)+'</td></tr>').join('')+'</table>'
+ el('plot').innerHTML='Good boards reviewed '+r.map(e=>'<b>'+e.policy+'</b><i><span style="width:'+100*e.unnecessary/Math.max(1,...r.map(x=>+x.unnecessary))+'%"></span></i>').join('')
+ set('pair','Paired change, C minus B  •  Median good boards per minute '+pairs.delta_useful[0]+' (range '+pairs.delta_useful.slice(1).join(' to ')+'). Median change in unnecessary reviews '+pairs.delta_reviews[0]+' per 100 boards.')
+}
+el('family').onchange=compare;compare();render()
+</script></html>

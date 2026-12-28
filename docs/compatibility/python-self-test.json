@@ -1,0 +1,135 @@
+{
+  "mode": "python-self-test",
+  "port": 15020,
+  "events": [
+    {
+      "t": 0.0,
+      "event": "connected"
+    },
+    {
+      "t": 0.156,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 0.656,
+      "event": "release requested"
+    },
+    {
+      "t": 1.062,
+      "event": "exit cleared"
+    },
+    {
+      "t": 1.234,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 1.734,
+      "event": "release requested"
+    },
+    {
+      "t": 2.125,
+      "event": "exit cleared"
+    },
+    {
+      "t": 2.296,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 2.796,
+      "event": "release requested"
+    },
+    {
+      "t": 3.187,
+      "event": "exit cleared"
+    },
+    {
+      "t": 3.343,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 3.843,
+      "event": "release requested"
+    },
+    {
+      "t": 4.265,
+      "event": "exit cleared"
+    },
+    {
+      "t": 4.437,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 4.937,
+      "event": "release requested"
+    },
+    {
+      "t": 5.328,
+      "event": "exit cleared"
+    },
+    {
+      "t": 5.484,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 5.984,
+      "event": "release requested"
+    },
+    {
+      "t": 6.39,
+      "event": "exit cleared"
+    },
+    {
+      "t": 6.546,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 7.046,
+      "event": "release requested"
+    },
+    {
+      "t": 7.453,
+      "event": "exit cleared"
+    },
+    {
+      "t": 7.609,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 8.109,
+      "event": "release requested"
+    },
+    {
+      "t": 8.515,
+      "event": "exit cleared"
+    },
+    {
+      "t": 8.671,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 9.171,
+      "event": "release requested"
+    },
+    {
+      "t": 9.578,
+      "event": "exit cleared"
+    },
+    {
+      "t": 9.734,
+      "event": "gate covered / stop requested"
+    },
+    {
+      "t": 10.234,
+      "event": "release requested"
+    },
+    {
+      "t": 10.64,
+      "event": "exit cleared"
+    }
+  ],
+  "ok": true,
+  "stops": 10,
+  "releases": 10,
+  "exits": 10,
+  "writes": 585
+}

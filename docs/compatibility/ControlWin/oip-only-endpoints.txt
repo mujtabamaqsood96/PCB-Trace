@@ -1,0 +1,11 @@
+2026-12-28T16:39:15
+  TCP    0.0.0.0:502            0.0.0.0:0              LISTENING       36912
+  TCP    127.0.0.1:502          127.0.0.1:6755         ESTABLISHED     36912
+  TCP    127.0.0.1:6755         127.0.0.1:502          ESTABLISHED     16768
+
+Name                     Id
+----                     --
+CODESYSControlService 36912
+Open Industry Project 16768
+
+

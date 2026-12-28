@@ -1,0 +1,4 @@
+ms,sensors,keys,outputs,speed,state,alarm,epoch,denials,gate,selected,result,verdict,entries,pockets,decisions,reason,wait,pass,review,removed
+78,16,0,0,0.0,6,0,3,1,44,44,43,1,4,4,4,1,0,3,1,2
+218,16,1,9,0.0,1,0,4,1,0,0,0,0,0,0,0,0,0,0,0,2
+359,16,0,9,0.0,1,0,4,1,0,0,0,0,0,0,0,0,0,0,0,2

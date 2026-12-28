@@ -1,0 +1,11 @@
+IDE simulation only. No Modbus client.
+Idle {'ReadyBeam': 'TRUE', 'LockStart': 'FALSE', 'State': '0'}
+Repeated request under held presence {'Alarm': '21', 'GateEye': 'TRUE', 'Passed': '0', 'Reviewed': '0', 'RepeatCount': '1', 'StrokeCount': '1', 'State': '5', 'Decisions': '1'}
+Ready lost during routing {'Alarm': '22', 'Convey': 'FALSE', 'Entries': '1', 'State': '5', 'GateID': '41', 'SortRun': 'FALSE', 'Decisions': '1'}
+Ready restored with occupied gate {'Alarm': '22', 'GateEye': 'TRUE', 'State': '5', 'SortRun': 'FALSE', 'LockStart': 'TRUE', 'Decisions': '1'}
+Occupied reset denied {'Acked': 'TRUE', 'Convey': 'FALSE', 'Checked': 'FALSE', 'State': '5', 'SortRun': 'FALSE', 'Denials': '1', 'Decisions': '1'}
+Clearance {'Checked': 'TRUE', 'Removed': '1'}
+Stationary reset {'Convey': 'FALSE', 'SortRun': 'FALSE', 'Alarm': '0', 'State': '0'}
+Separate start {'Convey': 'TRUE', 'State': '1', 'Epoch': '3'}
+HMI stop {'Convey': 'FALSE', 'SortRun': 'FALSE', 'Alarm': '24', 'State': '5'}
+PASS
