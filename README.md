@@ -1,10 +1,22 @@
 # PCB Trace · Virtual commissioning of an inspection cell
 
+[![Evidence audit](https://github.com/mujtabamaqsood96/PCB-Trace/actions/workflows/evidence.yml/badge.svg)](https://github.com/mujtabamaqsood96/PCB-Trace/actions/workflows/evidence.yml) [Latest release](https://github.com/mujtabamaqsood96/PCB-Trace/releases/latest) · [Engineering roadmap](docs/ROADMAP.md)
+
 **A PASS for board 041 arrives while board 042 is at the gate. What stops the wrong board from leaving?**
 
-[Watch the 48-second demonstration](evidence/trace/walkthrough.mp4) · [Download the offline dashboard](PCB%20Trace.html) · [Reproduce R1.8](docs/TRACE.md) · [Open the controller source](plc/hmi/Trace.st)
+[48-second video](https://github.com/mujtabamaqsood96/PCB-Trace/releases/download/v1.8.1/walkthrough.mp4) · [Download carrier replay](https://github.com/mujtabamaqsood96/PCB-Trace/releases/download/v1.8.1/Carrier-Replay.html) · [Download dashboard](https://github.com/mujtabamaqsood96/PCB-Trace/releases/download/v1.8.1/PCB-Trace.html) · [Reproduce R1.8](docs/TRACE.md) · [Controller source](plc/hmi/Trace.st)
 
 The CODESYS controller checks the label, job, pocket and inspection result before it moves the sorter. An ID mismatch stops the cell. An unreadable label sends the carrier to review. A frozen sensor stream stops motion even when an observer keeps polling.
+
+### Can a dashboard miss an exit?
+
+Open **Carrier-Replay.html** in a browser. Select **Every recorded sample**, then the even and odd sampling options. The observer sees four, one or three exit pulses. The PLC still counts four. Jump to a missed pulse to see the carrier at the beam.
+
+[![Replay of body C1 at the review exit and C2 on the conveyor](evidence/trace/motion.png)](https://github.com/mujtabamaqsood96/PCB-Trace/releases/download/v1.8.1/Carrier-Replay.html)
+
+R1.8.1 adds an offline replay of the R1.8 commands. OIP reproduced [117 carrier positions](evidence/trace/motion.csv) across 83 samples. A geometry check agreed with all 332 recorded beam bits. The observer experiment resamples that archive. It does not change the PLC task or measure a real factory network. [Method and limitations](docs/ROADMAP.md)
+
+### Verification results
 
 | R1.8 experiment | Recorded outcome |
 |---|---|
