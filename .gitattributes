@@ -1,0 +1,6 @@
+# Preserve the recorded byte-for-byte evidence, including historical CSV and ST files.
+* -text
+*.project binary
+*.mp4 binary
+*.png binary
+*.woff2 binary

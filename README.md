@@ -1,4 +1,23 @@
-# PCB inspection and routing
+# PCB Trace · Virtual commissioning of an inspection cell
+
+**A PASS for board 041 arrives while board 042 is at the gate. What stops the wrong board from leaving?**
+
+[Watch the 48-second demonstration](evidence/trace/walkthrough.mp4) · [Download the offline dashboard](PCB%20Trace.html) · [Reproduce R1.8](docs/TRACE.md) · [Open the controller source](plc/hmi/Trace.st)
+
+The CODESYS controller checks the label, job, pocket and inspection result before it moves the sorter. An ID mismatch stops the cell. An unreadable label sends the carrier to review. A frozen sensor stream stops motion even when an observer keeps polling.
+
+| R1.8 experiment | Recorded outcome |
+|---|---|
+| [60 generated Data Matrix presentations](evidence/trace/inputs.csv) | The order-only block issued 40 wrong-board releases. The reader-based logic issued zero. All 20 visible swaps stopped and all 20 masked labels went to review. |
+| [10 additional controller challenges](evidence/trace/outputs.csv) | Covered stale results, replay, a disputed verdict, a missing carrier, a jam and a frozen input stream. |
+| [CODESYS IDE simulation + OIP headless](evidence/trace/cell.jsonl) | Four strokes, three pass exits and one review. Both OIP bin counts agreed. The client observed the frozen-input stop after 406 ms. |
+| [SQLite history and local services](evidence/trace/services.json) | A browser followed a new run and an OPC UA subscription received updated counts. A [write attempt](evidence/trace/opc.json) was rejected. |
+
+The challenge set deliberately contains 40 wrong boards. These are simulated release requests. Inspection verdicts are fixtures. The image reader decodes identities and does not classify PCB defects.
+
+![PCB Trace dashboard with board 041, its Data Matrix label, command and confirmed review exit](evidence/trace/station.png)
+
+### Earlier integration and routing experiments
 
 **Would you release board 041 on a PASS for 042?** A simulated inspection station finishes two jobs out of order. This project replays that mistake, tests two alternatives, and follows each decision through to its exit sensor.
 
@@ -40,7 +59,7 @@ These are deliberately elevated synthetic stresses. Each workload has ten defect
 
 [Workload manifest](evidence/evaluation/manifest.json) · [Inputs](evidence/evaluation/plans.json) · [Scoring key](evidence/evaluation/truth.json) · [Run records](evidence/evaluation/runs.csv) · [Board histories](evidence/evaluation/boards.csv) · [Events](evidence/evaluation/events.jsonl.gz) · [Paired differences](evidence/evaluation/paired.csv)
 
-### What ran in 3D
+### Original 3D tests through R1.4
 
 Open Industry Project (OIP) simulates an infeed, a reversing sorter, presence sensors, two independent exit beams and collection counters. Flat cartons represent PCB carriers. The PCB artwork in the replay is schematic. There is no camera, barcode reader or real PCB inspection. The [fixture](plc/inspection_fixture.st) generates result IDs in order 042, 041, 044, 043. The PLC infers gate identity from the ordered pocket count. The [controller](plc/controller.st) implements a four-carrier demonstration of C. The Python model covers the broader message and identity tests.
 
@@ -61,7 +80,7 @@ The HTML file is self-contained and works offline. For the source tests, use Win
 ```powershell
 py -3 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
-& $python -m pip install -r requirements.txt
+& $python -m pip install -r requirements-trace.txt
 & $python -m pytest -q
 & $python export_replay.py
 & $python tests\replay_smoke.py
@@ -73,6 +92,8 @@ The browser test uses locally installed Edge. The 3D test expects OIP 2026.12.13
 Use the [R1.4 instructions](docs/ADVANCED.md) for the integrated HMI and PLC tests. The [R1.3 instructions](docs/FAULT_TESTS.md) and [original commissioning instructions](docs/COMMISSIONING.md) cover the earlier controllers. Run `python tools/verify_faults.py` to check the archived fault traces. See [release verification](evidence/verification.md) for the clean extraction test. The [original specification](PROJECT_SPEC.md) describes planned features as well as delivered ones. The acceptance CSV records actual coverage.
 
 ### Résumé wording for the verified scope
+
+- Built a CODESYS and Open Industry Project virtual PCB cell with Data Matrix identification, SQLite traceability and OPC UA monitoring. Reduced wrong-board release requests from 40 to zero across 60 simulated label trials.
 
 - Built and tested a CODESYS Structured Text release interlock against 40 input sequences and four timer scenarios, with zero mismatches across 1,864 output checks in PLC simulation.
 

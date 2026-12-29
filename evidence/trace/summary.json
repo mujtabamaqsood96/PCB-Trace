@@ -1,0 +1,11 @@
+{
+  "cases": 70,
+  "images": 60,
+  "decode_median_us": 260.0,
+  "decode_p95_us": 325,
+  "order_only_wrong": 40,
+  "reader_wrong": 0,
+  "poll_delta_ms": 406,
+  "batch_ms": 12031,
+  "samples": 83
+}

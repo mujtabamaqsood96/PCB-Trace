@@ -1,0 +1,13 @@
+.cache/
+.venv/
+__pycache__/
+.pytest_cache/
+*.opt
+*.precompilecache
+*.compileinfo
+*.bootinfo*
+*.project.~*
+*.project.lock
+*.sqlite*
+PCB-Inspection-*.zip
+PCB-Inspection-*.bundle

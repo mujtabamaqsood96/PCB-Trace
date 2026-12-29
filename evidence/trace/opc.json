@@ -1,0 +1,12 @@
+{
+  "run": "20261229-080943-batch",
+  "scenario": "batch",
+  "job": 3,
+  "state": 6,
+  "alarm": 0,
+  "frame": 98,
+  "passed": 3,
+  "reviewed": 1,
+  "strokes": 4,
+  "write_test": "BadNotWritable"
+}
