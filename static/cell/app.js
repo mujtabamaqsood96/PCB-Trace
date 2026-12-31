@@ -150,17 +150,19 @@
     put('msg', p.HasRead ? ['0', '1, pass', '2, fail', '3, uncertain'][p.LastVerdict] : 'None'); put('hold', `${Math.round(p.WaitMs)} ms`); put('reason', s === 3 || s === 1 || s === 6 ? Line.REASONS[p.Reason] || 'None' : 'None'); put('alarm', p.Alarm ? String(p.Alarm) : 'None');
   }
 
-  let before = 0, owed = 0, lastState = 0;
+  let before = 0, owed = 0, lastState = 0, unseen = 0, drawn = -1e9;
   function tick(t) {
     const dt = Math.min(.1, (t - before) / 1000 || 0); before = t; const hold = !ready || (cell.waiting && !cell.frozen); let moving = false;
     if (!hold) { owed = Math.min(owed + dt * demo.speed, .3 * demo.speed); while (owed >= .02) { owed -= .02; cell.scan(); moving = true; if (freezeAt && cell.plc.State === 1 && cell.plc.Passed + cell.plc.Reviewed >= freezeAt) { freezeAt = 0; cell.frozen = true; note('Camera frozen', 'you'); } if (cell.waiting && !cell.frozen) break; } }
     if (started && cell.now >= started) { started = 0; if (cell.plc.State === 0 || cell.plc.State === 6) note(`Start refused: ${cell.frozen ? 'no fresh camera frames' : cell.jam ? 'the sorter is jammed' : 'the line is not ready'}`, 'bad'); }
     if (cell.plc.State !== lastState) { lastState = cell.plc.State; show(); }
-    panel(); if (scene) scene.draw({ cell, order, selected, lamp: dim ? .12 : 1, dt: dt, moving }); requestAnimationFrame(tick);
+    panel(); unseen += dt;
+    // Software 3D: at most 8 frames a second, and one a second while the model needs the CPU.
+    if (scene && (!scene.soft || t - drawn >= (ready && !running ? 125 : 1000))) { drawn = t; scene.draw({ cell, order, selected, lamp: dim ? .12 : 1, dt: unseen, moving }); unseen = 0; } requestAnimationFrame(tick);
   }
 
   // Build the static parts of the page and connect the controls.
-  const demo = window.demo = { speed: 1, cell, boards, escaped, changed, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; } };
+  const demo = window.demo = { speed: 1, cell, boards, escaped, changed, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; }, get soft() { return !!scene && scene.soft; } };
   boards.forEach((b, k) => { const t = document.createElement('button'); t.setAttribute('role', 'tab'); t.textContent = '0' + b.serial; t.setAttribute('aria-label', `Board 0${b.serial}`); t.onclick = () => { follow = false; pick(k); }; $('tabs').append(t); });
   const NS = 'http://www.w3.org/2000/svg';
   for (let i = 0; i <= SITES.length; i++) {

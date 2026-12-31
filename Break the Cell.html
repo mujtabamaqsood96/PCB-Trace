@@ -5278,8 +5278,10 @@ void main() {
 var Scene3D = function (canvas, onPick, still) {
   'use strict';
   const T = THREE, small = innerWidth < 700, Y = .82, S = .4 / 420, INK = 0x103538;
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.75 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
+  // Without a GPU the browser draws 3D on the CPU, which the model also needs. Draw a lighter scene there.
+  const soft = (() => { const g = document.createElement('canvas').getContext('webgl2'), e = g && g.getExtension('WEBGL_debug_renderer_info'), name = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; if (g) { const l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(name); })();
+  const renderer = new T.WebGLRenderer({ canvas, antialias: !soft, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(soft ? 1 : Math.min(devicePixelRatio || 1, small ? 1.75 : 2)); renderer.shadowMap.enabled = !soft; renderer.shadowMap.type = T.PCFShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = .92;
   const scene = new T.Scene(), BG = 0xb9c6c0; scene.background = new T.Color(BG); scene.fog = new T.Fog(BG, 9, 19);
   const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; scene.environmentIntensity = .42;
@@ -5387,7 +5389,7 @@ var Scene3D = function (canvas, onPick, still) {
     [green, amber, red].forEach((on, i) => { lights[i].emissiveIntensity = on ? 1.25 : .02; }); halo.intensity = red ? .5 : 0;
     orbit.update(); renderer.render(scene, cam);
   }
-  return { draw, setBoard, flash: () => { flash = 1; } };
+  return { soft, draw, setBoard, flash: () => { flash = 1; } };
 };
 </script>
 <script>/* Page logic. It changes the state of boards and faults. Verdicts come from the model, routes from plc.js. */
@@ -5542,17 +5544,19 @@ var Scene3D = function (canvas, onPick, still) {
     put('msg', p.HasRead ? ['0', '1, pass', '2, fail', '3, uncertain'][p.LastVerdict] : 'None'); put('hold', `${Math.round(p.WaitMs)} ms`); put('reason', s === 3 || s === 1 || s === 6 ? Line.REASONS[p.Reason] || 'None' : 'None'); put('alarm', p.Alarm ? String(p.Alarm) : 'None');
   }
 
-  let before = 0, owed = 0, lastState = 0;
+  let before = 0, owed = 0, lastState = 0, unseen = 0, drawn = -1e9;
   function tick(t) {
     const dt = Math.min(.1, (t - before) / 1000 || 0); before = t; const hold = !ready || (cell.waiting && !cell.frozen); let moving = false;
     if (!hold) { owed = Math.min(owed + dt * demo.speed, .3 * demo.speed); while (owed >= .02) { owed -= .02; cell.scan(); moving = true; if (freezeAt && cell.plc.State === 1 && cell.plc.Passed + cell.plc.Reviewed >= freezeAt) { freezeAt = 0; cell.frozen = true; note('Camera frozen', 'you'); } if (cell.waiting && !cell.frozen) break; } }
     if (started && cell.now >= started) { started = 0; if (cell.plc.State === 0 || cell.plc.State === 6) note(`Start refused: ${cell.frozen ? 'no fresh camera frames' : cell.jam ? 'the sorter is jammed' : 'the line is not ready'}`, 'bad'); }
     if (cell.plc.State !== lastState) { lastState = cell.plc.State; show(); }
-    panel(); if (scene) scene.draw({ cell, order, selected, lamp: dim ? .12 : 1, dt: dt, moving }); requestAnimationFrame(tick);
+    panel(); unseen += dt;
+    // Software 3D: at most 8 frames a second, and one a second while the model needs the CPU.
+    if (scene && (!scene.soft || t - drawn >= (ready && !running ? 125 : 1000))) { drawn = t; scene.draw({ cell, order, selected, lamp: dim ? .12 : 1, dt: unseen, moving }); unseen = 0; } requestAnimationFrame(tick);
   }
 
   // Build the static parts of the page and connect the controls.
-  const demo = window.demo = { speed: 1, cell, boards, escaped, changed, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; } };
+  const demo = window.demo = { speed: 1, cell, boards, escaped, changed, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; }, get soft() { return !!scene && scene.soft; } };
   boards.forEach((b, k) => { const t = document.createElement('button'); t.setAttribute('role', 'tab'); t.textContent = '0' + b.serial; t.setAttribute('aria-label', `Board 0${b.serial}`); t.onclick = () => { follow = false; pick(k); }; $('tabs').append(t); });
   const NS = 'http://www.w3.org/2000/svg';
   for (let i = 0; i <= SITES.length; i++) {

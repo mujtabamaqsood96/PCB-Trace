@@ -2,8 +2,10 @@
 var Scene3D = function (canvas, onPick, still) {
   'use strict';
   const T = THREE, small = innerWidth < 700, Y = .82, S = .4 / 420, INK = 0x103538;
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.75 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
+  // Without a GPU the browser draws 3D on the CPU, which the model also needs. Draw a lighter scene there.
+  const soft = (() => { const g = document.createElement('canvas').getContext('webgl2'), e = g && g.getExtension('WEBGL_debug_renderer_info'), name = e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; if (g) { const l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); } return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(name); })();
+  const renderer = new T.WebGLRenderer({ canvas, antialias: !soft, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(soft ? 1 : Math.min(devicePixelRatio || 1, small ? 1.75 : 2)); renderer.shadowMap.enabled = !soft; renderer.shadowMap.type = T.PCFShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = .92;
   const scene = new T.Scene(), BG = 0xb9c6c0; scene.background = new T.Color(BG); scene.fog = new T.Fog(BG, 9, 19);
   const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; scene.environmentIntensity = .42;
@@ -111,5 +113,5 @@ var Scene3D = function (canvas, onPick, still) {
     [green, amber, red].forEach((on, i) => { lights[i].emissiveIntensity = on ? 1.25 : .02; }); halo.intensity = red ? .5 : 0;
     orbit.update(); renderer.render(scene, cam);
   }
-  return { draw, setBoard, flash: () => { flash = 1; } };
+  return { soft, draw, setBoard, flash: () => { flash = 1; } };
 };

@@ -1,6 +1,8 @@
 """Drive the built demo in a real browser, offline, and save screenshots.
 
-python -m tests.demo_browser [--channel msedge] [--save]
+python -m tests.demo_browser [--channel msedge] [--software] [--save]
+
+--software draws the 3D view on the CPU, as on a PC without a GPU.
 """
 import argparse
 from pathlib import Path
@@ -9,6 +11,9 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/'evidence/inspection/demo'
+# The browser's own speed notice about reading back a software-drawn canvas. The page does not cause it.
+DRIVER = 'GL Driver Message (OpenGL, Performance'
+SOFTWARE = ['--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
 SIZES = dict(desktop=(1440, 900, False), phone=(390, 844, True))
 
 
@@ -17,11 +22,12 @@ def check(browser, name, folder):
     context = browser.new_context(viewport=dict(width=w, height=h), offline=True, is_mobile=mobile, has_touch=mobile, device_scale_factor=2 if mobile else 1)
     page = context.new_page()
     problems = []
-    page.on('console', lambda m: problems.append(m.text) if m.type in ('error', 'warning') else None)
+    page.on('console', lambda m: problems.append(m.text) if m.type in ('error', 'warning') and DRIVER not in m.text else None)
     page.on('pageerror', lambda e: problems.append(str(e)))
     page.on('request', lambda r: problems.append(r.url) if r.url.startswith('http') else None)
     page.goto((ROOT/'Break the Cell.html').as_uri())
     page.wait_for_function('demo.idle', timeout=60000)
+    soft = page.evaluate('demo.soft')
     page.evaluate('demo.speed = 3')
 
     def shot(label):
@@ -147,7 +153,7 @@ def check(browser, name, folder):
     assert page.locator('#checked').inner_text().startswith('70 of 70')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not problems, problems
-    print(name, 'passed, no console messages, no network requests')
+    print(name, 'passed, no page errors or warnings, no network requests,', 'software' if soft else 'GPU', '3D')
     context.close()
 
 
@@ -156,11 +162,12 @@ if __name__ == '__main__':
     parser.add_argument('--channel')
     parser.add_argument('--size', choices=SIZES, action='append')
     parser.add_argument('--save', action='store_true')
+    parser.add_argument('--software', action='store_true')
     args = parser.parse_args()
     if args.save:
         OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel=args.channel, args=['--ignore-gpu-blocklist'])
+        browser = pw.chromium.launch(channel=args.channel, args=SOFTWARE if args.software else ['--ignore-gpu-blocklist'])
         for name in args.size or SIZES:
             check(browser, name, OUT if args.save else None)
         browser.close()
