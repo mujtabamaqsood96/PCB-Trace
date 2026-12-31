@@ -56,7 +56,7 @@ Inspection took a median of 27 ms per board on one CPU thread in Python. That ex
 - It says nothing about real boards. The same program drew the training and test images, so the test is easier than reality.
 - The model does badly in unfamiliar light. It rejected or reviewed 228 of 400 good boards.
 - Seven of its eight normal-light misses were solder bridges.
-- Two long connected sessions failed because a reply was lost. Shorter sessions worked. The cause was not found.
+- Two long connected sessions failed because a reply was lost. Shorter sessions worked. The cause was not found. Three later runs stopped with alarm 22 because the laptop's CPU had slowed down.
 - It is not a safety system, and it has not run on PLC hardware.
 
 ## Ten interview questions

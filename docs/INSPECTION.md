@@ -84,7 +84,9 @@ Across 27 boards at the gate, 17 passed, 8 went to review and 2 were stopped. No
 
 The uncertain board was chosen because the model is unsure of it. It is the first hard-lit good board that scored code 3. The two-body case uses a copy of the scene with the spawner 0.13 m further along, so carriers follow more closely.
 
-The first two attempts ran all eight cases in one session and failed. One Modbus request got no reply within 3 s, about 42 s after connecting, both times in the masked-label case. The masked-label case passed in a fresh session, and all eight cases passed when split into sessions of at most three. The cause was not found. Both failed logs are in [raw](../evidence/inspection/cell/raw).
+The first two attempts ran all eight cases in one session and failed. One Modbus request got no reply within 3 s, about 42 s after connecting, both times in the masked-label case. The masked-label case passed in a fresh session, and all eight cases passed when split into sessions of at most three. The cause was not found.
+
+Later attempts to repeat a long session without the masked label did not settle it. Three stopped within two seconds of starting with alarm 22, because samples arrived more than 400 ms apart. The laptop's CPU was running several times slower than normal around those runs. The watchdog did its job, but it means the connected bench needs a PC that is not throttled. All failed logs are in [raw](../evidence/inspection/cell/raw).
 
 [cell.jsonl](../evidence/inspection/cell/cell.jsonl) holds every sample and `python -m station.inspection.cell_audit` scores it. To repeat a session on a PC with CODESYS and OIP:
 

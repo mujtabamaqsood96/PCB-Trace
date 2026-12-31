@@ -144,8 +144,8 @@ def run(native=False, cases=('swap','freeze','batch'), inspect=False):
                     break
                 if camera and q[4]&7==5:
                     # Only a label that differs from the expected ID may stop this bench.
-                    seen=camera.captures[-1]
-                    require(q[4]&255==165 and seen['label'] not in (0,None,40+seen['pocket']) and not q[0]&15,('Unexpected fault',q,seen))
+                    seen=camera.captures[-1] if camera.captures else {}
+                    require(q[4]&255==165 and seen and seen['label'] not in (0,None,40+seen['pocket']) and not q[0]&15,('Unexpected fault',q,seen))
                     break
                 if q[4]&7==5:
                     require(case=='swap' and q[4]&255==165 and q[5]==41+256*42

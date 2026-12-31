@@ -172,7 +172,7 @@ def main():
         ff = ['ffmpeg', '-loglevel', 'error', '-y']
         subprocess.run(ff+['-framerate', str(FPS), '-i', str(whole/'%05d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(OUT)], check=True)
         # GIF: the new method stopping the swap, then the live defect.
-        a, b, c = counts[0], counts[0]+round(FPS*8), counts[0]+counts[1]
+        a, b, c = counts[0], counts[0]+round(FPS*10), counts[0]+counts[1]
         clip = f"[0]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS[x];[0]trim=start_frame={c}:end_frame={c+counts[2]},setpts=PTS-STARTPTS[y];[x][y]concat,setpts=PTS/1.5,fps=9,scale=880:-1:flags=lanczos,split[p][q];[p]palettegen=max_colors=112:stats_mode=diff[r];[q][r]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
         subprocess.run(ff+['-framerate', str(FPS), '-i', str(whole/'%05d.jpg'), '-filter_complex', clip, str(GIF)], check=True)
     for p in (OUT, GIF):

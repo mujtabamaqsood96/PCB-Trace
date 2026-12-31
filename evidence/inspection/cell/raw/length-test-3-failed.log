@@ -1,0 +1,15 @@
+T:\Project\Project DT\.cache\20261231-223246-cell.jsonl
+batch 23 [16, 21578, 3, 0, 437, 0, 0, 0, 0, 0]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "T:\Project\Project DT\station\bench.py", line 190, in <module>
+    run(args.local_control_win,args.case or CASES,True)
+  File "T:\Project\Project DT\station\bench.py", line 148, in run
+    require(q[4]&255==165 and seen and seen['label'] not in (0,None,40+seen['pocket']) and not q[0]&15,('Unexpected fault',q,seen))
+  File "T:\Project\Project DT\station\bench.py", line 18, in require
+    raise RuntimeError(message)
+RuntimeError: ('Unexpected fault', [16, 21578, 3, 0, 437, 0, 0, 0, 0, 0], {})
+27856 Connected
+30777 Disconnected
+32549 closed

@@ -1,0 +1,14 @@
+T:\Project\Project DT\.cache\20261231-222710-cell.jsonl
+batch 23 [16, 21578, 3, 0, 437, 0, 0, 0, 0, 0]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "T:\Project\Project DT\station\bench.py", line 190, in <module>
+    run(args.local_control_win,args.case or CASES,True)
+  File "T:\Project\Project DT\station\bench.py", line 147, in run
+    seen=camera.captures[-1]
+         ~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range
+58439 Connected
+61062 Disconnected
+63129 closed

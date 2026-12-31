@@ -6,7 +6,7 @@
 
 | Simulated test | Without the new check | With it |
 |---|---:|---:|
-| Wrong boards released when boards arrive out of order | 40 of 40, trusting order | **0 of 40**, reading labels |
+| Wrong boards released, [R1.8 PLC trials](evidence/trace/outputs.csv) | 40 of 40, trusting order | **0 of 40**, reading labels |
 | Defective boards passed by inspection | 373 of 800, image differencing | **8 of 800**, trained model |
 | Good boards rejected by inspection | **2 of 800**, image differencing | 4 of 800, trained model |
 
@@ -41,7 +41,7 @@ The PLC makes the release decision. It passes a board only when the label, posit
 | [Browser against Python](evidence/inspection/browser.json) | Same verdict on 240 of 240 boards |
 | [Browser PLC port against the real PLC program](tests/test_demo.py) | Same decisions on all 70 recorded trials. The port is not the PLC |
 
-Not tested: real boards, a real camera, PLC hardware or a safety function. Two long connected sessions failed on a lost reply, and the cause was not found. [Details](docs/INSPECTION.md#connected-runs)
+Not tested: real boards, a real camera, PLC hardware or a safety function. Two long connected sessions failed on a lost reply, and the cause was not found. Three more stopped at once because the laptop had slowed down. [Details](docs/INSPECTION.md#connected-runs)
 
 ## Run it
 

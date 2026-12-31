@@ -104,6 +104,17 @@ def test_audit_rejects_an_altered_label(tmp_path):
         audit(path)
 
 
+def test_scenario_images_come_from_the_renderer():
+    pytest.importorskip('py_mini_racer')
+    import cv2
+    from station.inspection.render import Renderer
+    truth = json.loads((OUT/'truth.json').read_text())
+    with Renderer() as r:
+        for name in ('board-01.png', 'board-06.png', 'board-10.png', 'board-11.png'):
+            t = truth[name]
+            assert (r.frame(t['seed'], t['light'], t['serial'], t['defects'], t['masked']) == cv2.imread(str(OUT/name))[:, :, ::-1]).all()
+
+
 def test_default_bench_does_not_load_the_model():
     code = "import sys, station.bench; assert not any(m.startswith(('station.inspection','onnxruntime','torch','py_mini_racer')) for m in sys.modules)"
     subprocess.run([sys.executable, '-c', code], cwd=ROOT, check=True)
