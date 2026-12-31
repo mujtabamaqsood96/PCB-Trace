@@ -55,6 +55,7 @@ var Line = (function () {
     }
     log(mark) {
       const p = this.plc; let text = EVENTS[mark];
+      if (mark === 2 && p.Pocket) return;               // Belt restarts between boards
       if (mark === 10) text = `Board at gate, expecting 0${p.GateID}`;
       if (mark === 12) text = `0${p.GateID} released to PASS`;
       if (mark === 13) text = `0${p.GateID} to REVIEW: ${REASONS[p.Reason] || p.Reason}`;
