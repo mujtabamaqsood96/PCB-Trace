@@ -1,0 +1,14 @@
+{
+ "note": "Recorded before the test and hard sets were scored",
+ "sha256": {
+  "static/cell/board.js": "9aeafe5679c41a569c2bb447fe339c1d79e6de177c69ebc7950ef82b0468afff",
+  "station/inspection/model/defects.onnx": "6992d9582fc6e8288625d34de90f2b3b40ab1eb537db994fb4971a0fba5b2d32",
+  "station/inspection/model/thresholds.json": "33824a8b17728250007163328a464599809fd38d4d921584a2760b17685c5900",
+  "station/inspection/model/baseline.json": "89d027fb0715f70b3bc9e8c172ffd664be3a77fc611626e708fd5d9d111b927b",
+  "station/inspection/model/golden.png": "cd5b033c6cd8d82191dd5af83cf9c2a114c451713c858ebb183fe4baf6397d06",
+  "station/inspection/model/layout.json": "24b256a22c113942d28f16871aa4c2b570bff4ded10198b2e9315fab1823e858",
+  "station/inspection/pipeline.py": "04baf07e2c83a916639d7b38a76aa972410d5575a66c7e8dbbe862d2b908dda5",
+  "station/inspection/baseline.py": "80a532fd52c09db57d8161054a5217b4d96abc43d9cb309066fee7a59314882e",
+  "station/inspection/dataset.py": "1d9d024550f992bf27a6b55063871e0696bb0f729713d1a195bcfa7292d0b572"
+ }
+}

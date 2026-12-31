@@ -114,7 +114,7 @@ All offsets start at zero. FC16 writes a single consistent ten-word block. FC04 
 | 0 | Sensor bits 0–4 for gate, entry, pass, review and Ready |
 | 1 | Low byte for Start, acknowledge, confirm, reset, jam and stop bits. High byte selects the diagnostic page |
 | 2–4 | Fresh frame sequence, message sequence and message job |
-| 5 | Pocket in low byte. Code in high byte, with 0 absent, 1 pass, 2 fail and 3 disputed |
+| 5 | Pocket in low byte. Code in high byte, with 0 absent, 1 pass, 2 fail and 3 disputed. From R1.9 code 3 also means the image inspection was uncertain. Both go to review with reason 11 |
 | 6–9 | Decoded label, result ID, source job and active job tag |
 
 IR0 holds command bits, stroke and duplicate counts. IR1 is 21578. IR2 echoes the frame. IR3 echoes the page and low message byte. IR4 holds the state and alarm. Page 0 IR5–9 contain gate and read IDs, result and verdict, packed counters and reason, gate hold time and exit counts. Page 1 IR5–9 contain job, discard count, full message acknowledgement, fault age and event count. Pages 2–17 return the ring slot's scan number, event kind, expected ID, observed ID and the current event count.
