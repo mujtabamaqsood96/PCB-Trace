@@ -100,7 +100,7 @@ Later attempts to repeat a long session without the masked label did not settle 
 
 The page uses a JavaScript port of the PLC decision logic. It matches the recorded CODESYS trials on state, alarm, reason, pass, review and discarded messages in all 70 rows. It is not the PLC. The line's clock pauses while the model runs, so the demo says nothing about real-time performance.
 
-`python -m tests.demo_browser --channel msedge --save` repeats the [screenshots](../evidence/inspection/demo). `python -m station.inspection.agreement --channel msedge` repeats the comparison. `python tools/record_demo.py` records the video.
+`python -m tests.demo_browser --channel msedge --save` repeats the [screenshots](../evidence/inspection/demo). `python -m station.inspection.agreement --channel msedge` repeats the comparison. `python tools/record_cell.py` records the video.
 
 ## Reproduce
 
