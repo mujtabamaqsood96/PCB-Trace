@@ -8,7 +8,8 @@ dest=root/'evidence/commissioning'
 exe=Path(os.environ['LOCALAPPDATA'])/'Programs/open-industry-project/oip-headless.exe'
 watch='GateEye EntryEye PassEye ReviewEye ReadyBeam PassDone ReviewDone Convey Feed SortRun SortSpeed'.split()
 class Plant:
-    def __init__(self):
+    def __init__(self,scene=None):
+        self.scene=scene or root/'scene/PCB-Check.oip'
         self.step=self.prev=0
         self.history=[]
     def advance(self,q,n):
@@ -18,7 +19,7 @@ class Plant:
                 self.history+=['--input',f'{self.step+1}:{name}='+str(bool(word&(1<<i))).lower()]
         self.prev=word
         self.step+=n
-        args=[exe,'--project',root/'scene/PCB-Check.oip','--program',root/'tools/cell_wire.st','--steps',str(self.step)]
+        args=[exe,'--project',self.scene,'--program',root/'tools/cell_wire.st','--steps',str(self.step)]
         for k in watch:args+=['--watch',k]
         with tempfile.TemporaryDirectory() as td:
             state=Path(td)/'physical.json'
@@ -27,6 +28,7 @@ class Plant:
         self.speed=plant['parts'][0][6]['speed']
         self.sortspeed=plant['parts'][2][6]['speed']
         self.empty=not plant['poses']
+        self.state=plant
         assert tags['Convey']==bool(word&1) and tags['SortRun']==bool(word&4)
         self.tags=tags
         self.sensors=sum(int(tags[x])<<i for i,x in enumerate(watch[:5]))

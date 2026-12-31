@@ -6,7 +6,7 @@ Every board, defect and camera effect here is simulated. The figures describe th
 
 1. [board.js](../static/cell/board.js) draws a seeded board with 16 components, a Data Matrix label and normal part variation, then applies the camera: misalignment, exposure, uneven light, glare, blur and noise. Python runs this file in an embedded V8 engine and the browser demo runs it directly, so training and demo images have one source.
 2. [pipeline.py](../station/inspection/pipeline.py) finds three copper fiducials, solves the board position and cuts a 48 × 48 crop around each component.
-3. A 50,000-parameter CNN sees each crop next to the same crop from a golden board. It returns probabilities for OK, missing, shifted, reversed and solder bridge.
+3. A 49,285-parameter CNN sees each crop next to the same crop from a golden board. It returns probabilities for OK, missing, shifted, reversed and solder bridge.
 4. The highest defect probability among the 16 sites sets the message code.
 
 | Result | Message to the PLC | Effect in the unchanged PLC logic |
@@ -53,6 +53,44 @@ See [results.md](../evidence/inspection/results.md) for the full tables, [boards
 - Under hard lighting the CNN passed 11 of 400 defective boards but rejected 109 of 400 good ones, and 63 of 800 images were unusable. The model is not robust to lighting it has not seen. Labels were unreadable on 429 of those 800 images, and none was misread.
 
 The renderer was made harder once before the test set was opened, because the first version was too easy to separate the methods. The settings and model hashes were then written to [frozen.json](../evidence/inspection/frozen.json) before scoring. The matching git commit was made just after scoring, so the order rests on that file and not on the commit history.
+
+## Tie the image to the carrier
+
+[binding.py](../station/inspection/binding.py) keeps a manifest from OIP body ID to image file. An entry is made when a body first appears. When the PLC asks for a board, the station lists the bodies inside a 0.82 m camera view over the gate.
+
+- Exactly one body: its image supplies both the label and the verdict.
+- No body or more than one: nothing is sent, and the 500 ms timeout sends the board to review.
+
+The station never sees a board's true serial or defects. Those sit in `truth.json`, which only the scorer opens.
+
+The message has three relevant fields. `MsgRead` is the ID decoded from the image. `MsgCode` is the verdict from the same image. `MsgResult` names the request being answered, so it equals the ID the PLC expects. The PLC still compares `MsgRead` with its own expected ID, which is what stops a swapped board. In this mode `MsgResult` is not a second identity reading.
+
+## Connected runs
+
+`station.bench --inspect` ran eight cases against the unchanged PLC program in CODESYS IDE simulation, with OIP headless supplying motion. This is simulation throughout. No PLC hardware or camera was used.
+
+| Case | Outcome |
+|---|---|
+| Normal batch | 4 passed |
+| Swapped pair | Stopped at the first board, alarm 20 |
+| Duplicate serial | First board passed, second stopped, alarm 20 |
+| Masked label | 1 reviewed (reason 12), 3 passed |
+| Defective boards | 3 reviewed (reason 2). **The solder bridge passed** |
+| Uncertain board | 1 reviewed (reason 11), 3 passed |
+| Lamp off, no usable image | 1 reviewed after 500 ms (reason 10), 3 passed |
+| Two bodies in view | 2 reviewed after 500 ms (reason 10), 2 passed |
+
+Across 27 boards at the gate, 17 passed, 8 went to review and 2 were stopped. No board passed under the wrong identity. One of four defective boards passed: the model scored that bridge 0.33, below the 0.60 pass threshold. It stays in the evidence.
+
+The uncertain board was chosen because the model is unsure of it. It is the first hard-lit good board that scored code 3. The two-body case uses a copy of the scene with the spawner 0.13 m further along, so carriers follow more closely.
+
+The first two attempts ran all eight cases in one session and failed. One Modbus request got no reply within 3 s, about 42 s after connecting, both times in the masked-label case. The masked-label case passed in a fresh session, and all eight cases passed when split into sessions of at most three. The cause was not found. Both failed logs are in [raw](../evidence/inspection/cell/raw).
+
+[cell.jsonl](../evidence/inspection/cell/cell.jsonl) holds every sample and `python -m station.inspection.cell_audit` scores it. To repeat a session on a PC with CODESYS and OIP:
+
+~~~powershell
+.\tools\run_connected.ps1 -Python .\.venv\Scripts\python.exe -Bench '--inspect --case swap --case masked'
+~~~
 
 ## Reproduce
 

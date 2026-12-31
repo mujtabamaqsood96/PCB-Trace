@@ -1,0 +1,50 @@
+{
+ "batch": [
+  "board-01.png",
+  "board-02.png",
+  "board-03.png",
+  "board-04.png"
+ ],
+ "swap": [
+  "board-02.png",
+  "board-01.png",
+  "board-03.png",
+  "board-04.png"
+ ],
+ "duplicate": [
+  "board-01.png",
+  "board-05.png",
+  "board-03.png",
+  "board-04.png"
+ ],
+ "masked": [
+  "board-01.png",
+  "board-06.png",
+  "board-03.png",
+  "board-04.png"
+ ],
+ "defects": [
+  "board-07.png",
+  "board-08.png",
+  "board-09.png",
+  "board-10.png"
+ ],
+ "uncertain": [
+  "board-01.png",
+  "board-02.png",
+  "board-11.png",
+  "board-04.png"
+ ],
+ "dark": [
+  "board-01.png",
+  "board-02.png",
+  "board-03.png",
+  "board-12.png"
+ ],
+ "crowded": [
+  "board-01.png",
+  "board-02.png",
+  "board-03.png",
+  "board-04.png"
+ ]
+}

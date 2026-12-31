@@ -1,0 +1,113 @@
+{
+ "board-01.png": {
+  "serial": 41,
+  "seed": 6000001,
+  "light": "normal",
+  "masked": false,
+  "defects": []
+ },
+ "board-02.png": {
+  "serial": 42,
+  "seed": 6000002,
+  "light": "normal",
+  "masked": false,
+  "defects": []
+ },
+ "board-03.png": {
+  "serial": 43,
+  "seed": 6000003,
+  "light": "normal",
+  "masked": false,
+  "defects": []
+ },
+ "board-04.png": {
+  "serial": 44,
+  "seed": 6000004,
+  "light": "normal",
+  "masked": false,
+  "defects": []
+ },
+ "board-05.png": {
+  "serial": 41,
+  "seed": 6000005,
+  "light": "normal",
+  "masked": false,
+  "defects": []
+ },
+ "board-06.png": {
+  "serial": 42,
+  "seed": 6000002,
+  "light": "normal",
+  "masked": true,
+  "defects": []
+ },
+ "board-07.png": {
+  "serial": 41,
+  "seed": 6000010,
+  "light": "normal",
+  "masked": false,
+  "defects": [
+   {
+    "type": "missing",
+    "site": 10
+   }
+  ]
+ },
+ "board-08.png": {
+  "serial": 42,
+  "seed": 6000011,
+  "light": "normal",
+  "masked": false,
+  "defects": [
+   {
+    "type": "shifted",
+    "site": 5,
+    "dx": -0.48752751387655735,
+    "dy": 0.9850671757012606,
+    "da": -0.2529186232900247
+   }
+  ]
+ },
+ "board-09.png": {
+  "serial": 43,
+  "seed": 6000012,
+  "light": "normal",
+  "masked": false,
+  "defects": [
+   {
+    "type": "reversed",
+    "site": 2
+   }
+  ]
+ },
+ "board-10.png": {
+  "serial": 44,
+  "seed": 6000013,
+  "light": "normal",
+  "masked": false,
+  "defects": [
+   {
+    "type": "bridge",
+    "site": 0,
+    "gap": 16,
+    "len": 2.0481351383496076,
+    "along": 0.19890321150887758,
+    "gain": 0.7405386917525902
+   }
+  ]
+ },
+ "board-11.png": {
+  "serial": 43,
+  "seed": 6100002,
+  "light": "hard",
+  "masked": false,
+  "defects": []
+ },
+ "board-12.png": {
+  "serial": 44,
+  "seed": 6000004,
+  "light": "lamp off",
+  "masked": false,
+  "defects": []
+ }
+}
