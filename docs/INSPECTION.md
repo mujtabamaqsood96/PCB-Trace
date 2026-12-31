@@ -92,6 +92,14 @@ The first two attempts ran all eight cases in one session and failed. One Modbus
 .\tools\run_connected.ps1 -Python .\.venv\Scripts\python.exe -Bench '--inspect --case swap --case masked'
 ~~~
 
+## The browser demo
+
+[Break the Cell.html](../Break%20the%20Cell.html) runs the same renderer and the same weights in JavaScript. On 240 boards from separate seeds, 160 in normal light and 80 in hard light, Edge and Python produced identical images, verdicts, sites and labels. The largest probability difference was 0.000003. [Counts](../evidence/inspection/browser.json) · [Every board](../evidence/inspection/browser.csv)
+
+The page uses a JavaScript port of the PLC decision logic. It matches the recorded CODESYS trials on state, alarm, reason, pass, review and discarded messages in all 70 rows. It is not the PLC. The line's clock pauses while the model runs, so the demo says nothing about real-time performance.
+
+`python -m tests.demo_browser --channel msedge --save` repeats the [screenshots](../evidence/inspection/demo). `python -m station.inspection.agreement --channel msedge` repeats the comparison. `python tools/record_demo.py` records the video.
+
 ## Reproduce
 
 ~~~powershell

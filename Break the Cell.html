@@ -171,10 +171,10 @@ section{min-width:0}
 button{font:600 14px Inter,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid #aebbb5;border-radius:6px;padding:0 13px;min-height:40px;cursor:pointer}
 button:hover:not(:disabled){border-color:var(--teal);background:#eff7f4}button:disabled{color:#7a898b;background:#eceeeb;border-color:#d8ddd9;cursor:default}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid #00a88e;outline-offset:2px}
-.keys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.keys span{flex:0 0 12px}#controls,#rules{margin-bottom:0}.keys h2{flex:0 0 130px;margin:0 8px 0 0;align-self:center}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.keys span{flex:0 0 12px}#controls,#rules{margin-bottom:0}.keys h2{flex:0 0 138px;margin:0 8px 0 0;align-self:center}
 #controls button.next{background:var(--teal);border-color:var(--teal);color:#fff}
 #rules [aria-pressed=true]{background:var(--pine)!important;border-color:var(--pine)}[aria-pressed=true]{background:var(--rust)!important;border-color:var(--rust);color:#fff}
-.note{font-size:14px;color:var(--soft);margin:0}.note button{border:0;background:none;padding:2px 0;min-height:0;color:#00604f;text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-right:12px;text-align:left}.note button:hover:not(:disabled){background:none;color:var(--ink)}
+[aria-pressed=true]:disabled{color:#fff}.note{font-size:14px;color:var(--soft);margin:0}.note button{border:0;background:none;padding:2px 0;min-height:0;color:#00604f;text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-right:12px;text-align:left}.note button:hover:not(:disabled){background:none;color:var(--ink)}
 #tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
 #tabs button{padding:0 6px}#tabs [aria-selected=true]{background:var(--pine);border-color:var(--pine);color:#fff}#tabs button[data-hurt]::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#d9602e;margin-left:6px}
 #shot{position:relative;border-radius:6px;overflow:hidden;background:#13171a}#shot canvas{display:block;width:100%;height:auto}#marks{position:absolute;inset:0;width:100%;height:100%}
@@ -182,7 +182,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #00a88e;outline-
 #marks g{cursor:pointer;outline:none}#marks rect.hit{fill:transparent;stroke:#7fe6cd;stroke-opacity:.55;stroke-width:1.3}#marks g:hover rect.hit{fill:#7fe6cd2e;stroke-opacity:1}#marks g:focus-visible rect.hit{stroke:#fff;stroke-width:3;stroke-opacity:1}
 #marks g.bad rect.hit{stroke:#ff7a45;stroke-width:3;stroke-opacity:1}#marks g.unsure rect.hit{stroke:#ffc24a;stroke-width:3;stroke-opacity:1}#marks g.on rect.hit{fill:#ffffff30;stroke:#fff;stroke-opacity:1;stroke-width:2.4}
 #marks text{font:700 14px Inter,Arial;fill:#fff}#marks .tag{fill:#a63f18}#marks .unsure .tag{fill:#7a5000}#marks .id .tag{fill:#00604f}#marks .id.lost .tag{fill:#a63f18}#marks .id rect.hit{stroke:#fff;stroke-opacity:.8}
-#verdict{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;margin:10px 0;min-height:46px;align-content:flex-start}#code{font-size:17px}#code[data-c="1"]{color:var(--teal)}#code[data-c="2"]{color:var(--rust)}#code[data-c="3"],#code[data-c="0"]{color:var(--amber)}#why{color:var(--soft)}
+#verdict{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;margin:10px 0;min-height:46px;align-content:flex-start}#code{font-size:17px}#code[data-c="1"]{color:var(--teal)}#code[data-c="2"]{color:var(--rust)}#code[data-c="3"],#code[data-c="0"]{color:var(--amber)}#why,#ms{color:var(--soft)}
 #part{border-top:1px solid var(--line);padding-top:10px}#picked{margin:0;min-height:22px}#part .keys{margin:8px 0 0}#part button{padding:0 11px}
 #steps{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0;margin:0 0 12px;font-weight:600;font-size:13px}#steps li{text-align:center;padding:6px 2px;background:#e4e9e5;color:#53666a;border-radius:4px}#steps li.on{background:var(--teal);color:#fff}#steps li.on[data-s="5"]{background:var(--rust)}
 dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;margin:0 0 12px}dt{font-size:13px;color:var(--soft)}dd{margin:0;font-weight:600;min-height:22px}
@@ -226,7 +226,7 @@ footer{padding-top:18px;padding-bottom:36px;color:var(--soft);font-size:14px}foo
   <section id="camera" aria-label="Camera view">
     <div id="tabs" role="tablist" aria-label="Boards"></div>
     <div id="shot"><canvas id="image" width="480" height="360"></canvas><svg id="marks" viewBox="0 0 480 360" aria-label="Components. Select one to damage it."></svg><span id="busy" hidden>Inspecting</span></div>
-    <div id="verdict"><b id="code"></b><span id="why"></span></div>
+    <div id="verdict"><b id="code"></b><span id="why"></span><span id="ms"></span></div>
     <div id="part"><p id="picked"></p><div class="keys" id="damage"><button data-do="missing">Remove</button><button data-do="shifted">Shift</button><button data-do="reversed">Reverse</button><button data-do="bridge">Bridge pins</button><button data-do="ok">Repair</button></div></div>
   </section>
 
@@ -5494,11 +5494,12 @@ var Scene3D = function (canvas, onPick, still) {
     });
     const el = g[16]; if (r && !old && r.map) { el.style.display = ''; tag(el, place(el, Board.LABEL[0], Board.LABEL[1], 78, 78), r.label ? id3(r.label) : 'unreadable'); el.setAttribute('class', r.label ? 'id' : 'id lost'); } else el.style.display = 'none';
     const c = $('code'), truth = b.defects.map(d => `${SITES[d.site].ref} ${DONE[d.type]}`).join(', ');
+    $('ms').textContent = old || r.code === null ? '' : `Model time ${Math.round(r.ms)} ms.`;
     if (old) { c.textContent = 'Inspecting'; c.dataset.c = ''; $('why').textContent = ''; }
     else {
       c.dataset.c = r.code || 0; c.textContent = r.code === null ? 'No usable image' : ['', 'Pass', 'Fail', 'Uncertain, send to review'][r.code];
       const hits = r.probabilities.filter(p => 1 - p[0] >= DATA.model.thresholds.fail).length, s = r.site >= 0 && SITES[r.site].ref;
-      $('why').textContent = r.code === null ? 'The camera cannot find the board markers.' : (r.code === 1 ? `Highest defect score ${pct(r.score)} at ${s}.` : `${s} looks ${r.kind === 'bridge' ? 'bridged' : r.kind}, ${pct(r.score)}${hits > 1 ? `, and ${hits - 1} more` : ''}.`) + (r.code === 1 && truth ? ` The model missed your change: ${truth}.` : '') + (r.label && r.label !== b.serial ? ' Label misread.' : '') + ` Model time ${Math.round(r.ms)} ms.`;
+      $('why').textContent = r.code === null ? 'The camera cannot find the board markers.' : (r.code === 1 ? `Highest defect score ${pct(r.score)} at ${s}.` : `${s} looks ${r.kind === 'bridge' ? 'bridged' : r.kind}, ${pct(r.score)}${hits > 1 ? `, and ${hits - 1} more` : ''}.`) + (r.code === 1 && truth ? ` The model missed your change: ${truth}.` : '') + (r.label && r.label !== b.serial ? ' Label misread.' : '');
     }
     const shut = locked(selected), s = site === null ? null : SITES[site], d = s && b.defects.find(d => d.site === site);
     $('picked').textContent = shut ? `Board ${id3(b.serial)} has already been photographed. Pick a later board or start a new batch.` : !s ? 'Click any component in the image or on the 3D board to damage it.' : `${s.ref}, ${KIND[s.kind]}${d ? ', ' + DONE[d.type] : ''}. ${Board.POLAR.includes(s.kind) ? '' : 'It has no polarity to reverse.'}`;
@@ -5551,7 +5552,7 @@ var Scene3D = function (canvas, onPick, still) {
   }
 
   // Build the static parts of the page and connect the controls.
-  const demo = window.demo = { speed: 1, cell, boards, escaped, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; } };
+  const demo = window.demo = { speed: 1, cell, boards, escaped, changed, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; } };
   boards.forEach((b, k) => { const t = document.createElement('button'); t.setAttribute('role', 'tab'); t.textContent = '0' + b.serial; t.setAttribute('aria-label', `Board 0${b.serial}`); t.onclick = () => { follow = false; pick(k); }; $('tabs').append(t); });
   const NS = 'http://www.w3.org/2000/svg';
   for (let i = 0; i <= SITES.length; i++) {

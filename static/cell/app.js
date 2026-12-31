@@ -102,11 +102,12 @@
     });
     const el = g[16]; if (r && !old && r.map) { el.style.display = ''; tag(el, place(el, Board.LABEL[0], Board.LABEL[1], 78, 78), r.label ? id3(r.label) : 'unreadable'); el.setAttribute('class', r.label ? 'id' : 'id lost'); } else el.style.display = 'none';
     const c = $('code'), truth = b.defects.map(d => `${SITES[d.site].ref} ${DONE[d.type]}`).join(', ');
+    $('ms').textContent = old || r.code === null ? '' : `Model time ${Math.round(r.ms)} ms.`;
     if (old) { c.textContent = 'Inspecting'; c.dataset.c = ''; $('why').textContent = ''; }
     else {
       c.dataset.c = r.code || 0; c.textContent = r.code === null ? 'No usable image' : ['', 'Pass', 'Fail', 'Uncertain, send to review'][r.code];
       const hits = r.probabilities.filter(p => 1 - p[0] >= DATA.model.thresholds.fail).length, s = r.site >= 0 && SITES[r.site].ref;
-      $('why').textContent = r.code === null ? 'The camera cannot find the board markers.' : (r.code === 1 ? `Highest defect score ${pct(r.score)} at ${s}.` : `${s} looks ${r.kind === 'bridge' ? 'bridged' : r.kind}, ${pct(r.score)}${hits > 1 ? `, and ${hits - 1} more` : ''}.`) + (r.code === 1 && truth ? ` The model missed your change: ${truth}.` : '') + (r.label && r.label !== b.serial ? ' Label misread.' : '') + ` Model time ${Math.round(r.ms)} ms.`;
+      $('why').textContent = r.code === null ? 'The camera cannot find the board markers.' : (r.code === 1 ? `Highest defect score ${pct(r.score)} at ${s}.` : `${s} looks ${r.kind === 'bridge' ? 'bridged' : r.kind}, ${pct(r.score)}${hits > 1 ? `, and ${hits - 1} more` : ''}.`) + (r.code === 1 && truth ? ` The model missed your change: ${truth}.` : '') + (r.label && r.label !== b.serial ? ' Label misread.' : '');
     }
     const shut = locked(selected), s = site === null ? null : SITES[site], d = s && b.defects.find(d => d.site === site);
     $('picked').textContent = shut ? `Board ${id3(b.serial)} has already been photographed. Pick a later board or start a new batch.` : !s ? 'Click any component in the image or on the 3D board to damage it.' : `${s.ref}, ${KIND[s.kind]}${d ? ', ' + DONE[d.type] : ''}. ${Board.POLAR.includes(s.kind) ? '' : 'It has no polarity to reverse.'}`;
@@ -159,7 +160,7 @@
   }
 
   // Build the static parts of the page and connect the controls.
-  const demo = window.demo = { speed: 1, cell, boards, escaped, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; } };
+  const demo = window.demo = { speed: 1, cell, boards, escaped, changed, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; } };
   boards.forEach((b, k) => { const t = document.createElement('button'); t.setAttribute('role', 'tab'); t.textContent = '0' + b.serial; t.setAttribute('aria-label', `Board 0${b.serial}`); t.onclick = () => { follow = false; pick(k); }; $('tabs').append(t); });
   const NS = 'http://www.w3.org/2000/svg';
   for (let i = 0; i <= SITES.length; i++) {
