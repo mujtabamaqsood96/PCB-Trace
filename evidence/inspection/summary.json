@@ -1,0 +1,214 @@
+{
+ "simulation": true,
+ "sets": {
+  "test": {
+   "cnn": {
+    "good": {
+     "boards": 800,
+     "passed": 791,
+     "review": 5,
+     "rejected": 4
+    },
+    "defects": {
+     "missing": {
+      "boards": 200,
+      "failed": 200,
+      "review": 0,
+      "passed": 0
+     },
+     "shifted": {
+      "boards": 200,
+      "failed": 197,
+      "review": 2,
+      "passed": 1
+     },
+     "reversed": {
+      "boards": 200,
+      "failed": 199,
+      "review": 1,
+      "passed": 0
+     },
+     "bridge": {
+      "boards": 200,
+      "failed": 191,
+      "review": 2,
+      "passed": 7
+     }
+    },
+    "defective": {
+     "boards": 800,
+     "failed": 787,
+     "review": 5,
+     "passed": 8
+    }
+   },
+   "diff": {
+    "good": {
+     "boards": 800,
+     "passed": 795,
+     "review": 3,
+     "rejected": 2
+    },
+    "defects": {
+     "missing": {
+      "boards": 200,
+      "failed": 108,
+      "review": 25,
+      "passed": 67
+     },
+     "shifted": {
+      "boards": 200,
+      "failed": 102,
+      "review": 25,
+      "passed": 73
+     },
+     "reversed": {
+      "boards": 200,
+      "failed": 135,
+      "review": 1,
+      "passed": 64
+     },
+     "bridge": {
+      "boards": 200,
+      "failed": 20,
+      "review": 11,
+      "passed": 169
+     }
+    },
+    "defective": {
+     "boards": 800,
+     "failed": 365,
+     "review": 62,
+     "passed": 373
+    }
+   },
+   "cnn_right_site": 787,
+   "cnn_right_type": 787,
+   "cnn_failed_defects": 787,
+   "unusable_images": 0,
+   "label": {
+    "boards": 1600,
+    "correct": 1600,
+    "no_read": 0,
+    "wrong": 0
+   }
+  },
+  "hard": {
+   "cnn": {
+    "good": {
+     "boards": 400,
+     "passed": 172,
+     "review": 119,
+     "rejected": 109
+    },
+    "defects": {
+     "missing": {
+      "boards": 100,
+      "failed": 94,
+      "review": 6,
+      "passed": 0
+     },
+     "shifted": {
+      "boards": 100,
+      "failed": 84,
+      "review": 14,
+      "passed": 2
+     },
+     "reversed": {
+      "boards": 100,
+      "failed": 88,
+      "review": 11,
+      "passed": 1
+     },
+     "bridge": {
+      "boards": 100,
+      "failed": 77,
+      "review": 15,
+      "passed": 8
+     }
+    },
+    "defective": {
+     "boards": 400,
+     "failed": 343,
+     "review": 46,
+     "passed": 11
+    }
+   },
+   "diff": {
+    "good": {
+     "boards": 400,
+     "passed": 117,
+     "review": 83,
+     "rejected": 200
+    },
+    "defects": {
+     "missing": {
+      "boards": 100,
+      "failed": 77,
+      "review": 14,
+      "passed": 9
+     },
+     "shifted": {
+      "boards": 100,
+      "failed": 58,
+      "review": 25,
+      "passed": 17
+     },
+     "reversed": {
+      "boards": 100,
+      "failed": 74,
+      "review": 16,
+      "passed": 10
+     },
+     "bridge": {
+      "boards": 100,
+      "failed": 53,
+      "review": 27,
+      "passed": 20
+     }
+    },
+    "defective": {
+     "boards": 400,
+     "failed": 262,
+     "review": 82,
+     "passed": 56
+    }
+   },
+   "cnn_right_site": 322,
+   "cnn_right_type": 318,
+   "cnn_failed_defects": 343,
+   "unusable_images": 63,
+   "label": {
+    "boards": 800,
+    "correct": 371,
+    "no_read": 429,
+    "wrong": 0
+   }
+  }
+ },
+ "timing": {
+  "boards": 60,
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "threads": 1,
+  "register_and_crop_ms": {
+   "median": 23.38,
+   "p95": 29.76
+  },
+  "cnn_ms": {
+   "median": 3.42,
+   "p95": 5.07
+  },
+  "differencing_ms": {
+   "median": 8.02,
+   "p95": 10.18
+  },
+  "cnn_total_ms": {
+   "median": 26.93,
+   "p95": 34.28
+  },
+  "differencing_total_ms": {
+   "median": 31.42,
+   "p95": 39.52
+  }
+ }
+}

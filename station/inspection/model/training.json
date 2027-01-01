@@ -1,0 +1,142 @@
+{
+ "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+ "torch": "2.11.0+cu128",
+ "parameters": 49285,
+ "train_boards": 5000,
+ "train_seeds": 1000000,
+ "validation_boards": 3000,
+ "seed": 19,
+ "thresholds": {
+  "fail": 0.8148071765899658,
+  "pass": 0.6019115447998047
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 0.3472,
+   "validation_site_accuracy": 0.99319
+  },
+  {
+   "epoch": 2,
+   "loss": 0.1461,
+   "validation_site_accuracy": 0.99283
+  },
+  {
+   "epoch": 3,
+   "loss": 0.1153,
+   "validation_site_accuracy": 0.99477
+  },
+  {
+   "epoch": 4,
+   "loss": 0.1074,
+   "validation_site_accuracy": 0.99719
+  },
+  {
+   "epoch": 5,
+   "loss": 0.1045,
+   "validation_site_accuracy": 0.99835
+  },
+  {
+   "epoch": 6,
+   "loss": 0.0994,
+   "validation_site_accuracy": 0.99635
+  },
+  {
+   "epoch": 7,
+   "loss": 0.0972,
+   "validation_site_accuracy": 0.99356
+  },
+  {
+   "epoch": 8,
+   "loss": 0.0936,
+   "validation_site_accuracy": 0.9986
+  },
+  {
+   "epoch": 9,
+   "loss": 0.091,
+   "validation_site_accuracy": 0.99906
+  },
+  {
+   "epoch": 10,
+   "loss": 0.0885,
+   "validation_site_accuracy": 0.99177
+  },
+  {
+   "epoch": 11,
+   "loss": 0.0885,
+   "validation_site_accuracy": 0.99758
+  },
+  {
+   "epoch": 12,
+   "loss": 0.0859,
+   "validation_site_accuracy": 0.99779
+  },
+  {
+   "epoch": 13,
+   "loss": 0.0837,
+   "validation_site_accuracy": 0.99813
+  },
+  {
+   "epoch": 14,
+   "loss": 0.0818,
+   "validation_site_accuracy": 0.99515
+  },
+  {
+   "epoch": 15,
+   "loss": 0.08,
+   "validation_site_accuracy": 0.9986
+  },
+  {
+   "epoch": 16,
+   "loss": 0.0783,
+   "validation_site_accuracy": 0.99808
+  },
+  {
+   "epoch": 17,
+   "loss": 0.077,
+   "validation_site_accuracy": 0.99663
+  },
+  {
+   "epoch": 18,
+   "loss": 0.0751,
+   "validation_site_accuracy": 0.99844
+  },
+  {
+   "epoch": 19,
+   "loss": 0.0735,
+   "validation_site_accuracy": 0.9984
+  },
+  {
+   "epoch": 20,
+   "loss": 0.0723,
+   "validation_site_accuracy": 0.99823
+  },
+  {
+   "epoch": 21,
+   "loss": 0.0715,
+   "validation_site_accuracy": 0.99844
+  },
+  {
+   "epoch": 22,
+   "loss": 0.071,
+   "validation_site_accuracy": 0.99871
+  },
+  {
+   "epoch": 23,
+   "loss": 0.0707,
+   "validation_site_accuracy": 0.99854
+  },
+  {
+   "epoch": 24,
+   "loss": 0.0706,
+   "validation_site_accuracy": 0.99858
+  }
+ ],
+ "validation": {
+  "good_failed": 4,
+  "good": 2000,
+  "defects_passed": 19,
+  "defects": 1000,
+  "review": 21
+ }
+}

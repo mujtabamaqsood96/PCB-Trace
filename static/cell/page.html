@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break the cell: a simulated PCB inspection line</title>
+<meta name="description" content="Damage a simulated circuit board and watch a trained model and a PLC logic port decide whether it ships.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23007665'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='%23103538'/%3E%3C/svg%3E">
+<!--LICENSES-->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <h1>Break the cell</h1>
+  <p>A simulated circuit board line. Damage a board, swap two, or blind the camera. A trained model inspects each camera image in your browser, and PLC logic decides what ships.</p>
+</header>
+<main>
+  <section id="line" aria-label="Production line">
+    <div id="stage">
+      <canvas id="view" aria-label="3D view of the conveyor, camera, sorter and exit lanes"></canvas>
+      <p id="nogl" hidden>3D view unavailable: this browser has no WebGL. Everything else works.</p>
+      <p id="counts"><span>Pass <b id="passed">0</b></span><span>Review <b id="reviewed">0</b></span></p>
+    </div>
+    <div id="status" data-tone="idle" role="status" aria-live="polite"><i></i><div><b id="state">Loading</b><span id="say">Loading the model.</span></div></div>
+    <div class="keys" id="controls">
+      <button data-key="Start">Start batch</button><button data-key="Stop">Stop</button><span></span>
+      <button data-key="Ack">Acknowledge</button><button data-key="Confirm">Confirm clear</button><button data-key="Reset">Reset</button>
+    </div>
+    <div class="keys" id="rules" role="group" aria-label="Release rule"><h2>Release rule</h2>
+      <button data-rule="label" aria-pressed="true">Check label and inspect</button><button data-rule="order" aria-pressed="false">Trust board order</button>
+    </div>
+    <div class="keys" id="faults"><h2>Break something</h2>
+      <button data-fault="swap" aria-pressed="false">Swap two boards</button><button data-fault="mask" aria-pressed="false">Mask label</button><button data-fault="dim" aria-pressed="false">Dim light</button><button data-fault="freeze" aria-pressed="false">Freeze camera</button><button data-fault="jam" aria-pressed="false">Jam sorter</button>
+    </div>
+    <p class="note" id="tryout">Not sure where to start? <button data-try="escape">Put a defective board in the wrong place</button> <button data-try="freeze">Freeze the camera mid-run</button> <button data-try="clean">Reset all four boards</button></p>
+  </section>
+
+  <section id="camera" aria-label="Camera view">
+    <div id="tabs" role="tablist" aria-label="Boards"></div>
+    <div id="shot"><canvas id="image" width="480" height="360"></canvas><svg id="marks" viewBox="0 0 480 360" aria-label="Components. Select one to damage it."></svg><span id="busy" hidden>Inspecting</span></div>
+    <div id="verdict"><b id="code"></b><span id="why"></span><span id="ms"></span></div>
+    <div id="part"><p id="picked"></p><div class="keys" id="damage"><button data-do="missing">Remove</button><button data-do="shifted">Shift</button><button data-do="reversed">Reverse</button><button data-do="bridge">Bridge pins</button><button data-do="ok">Repair</button></div></div>
+  </section>
+
+  <section id="plc" aria-label="PLC state">
+    <h2>PLC state</h2>
+    <ol id="steps"><li data-s="0">Idle</li><li data-s="1">Convey</li><li data-s="2">Decide</li><li data-s="3">Sort</li><li data-s="6">Complete</li><li data-s="5">Fault</li></ol>
+    <dl><div><dt>Expected ID</dt><dd id="gate"></dd></div><div><dt>Label read</dt><dd id="read"></dd></div><div><dt>Message code</dt><dd id="msg"></dd></div><div><dt>Hold time</dt><dd id="hold"></dd></div><div><dt>Reason</dt><dd id="reason"></dd></div><div><dt>Alarm</dt><dd id="alarm"></dd></div></dl>
+    <p class="note">This is a tested JavaScript port of the Structured Text, not the PLC itself. <button id="check">Check it against the 70 recorded PLC trials</button> <span id="checked" role="status"></span></p>
+  </section>
+
+  <section id="events" aria-label="Event log"><h2>Event log</h2><ol id="log" tabindex="0"></ol></section>
+
+  <section id="compare" aria-label="Comparison of two release rules">
+    <h2>The same four boards under two rules</h2>
+    <p>Both rules use the verdicts the model just gave. The left rule trusts that boards arrive in order. The right rule reads each label at the gate.</p>
+    <div class="scroll"><table><thead><tr><th>Position</th><th>Actual board</th><th>Trust board order</th><th>Check label and inspect</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><th colspan="2">Outcome</th><td id="sumA"></td><td id="sumB"></td></tr></tfoot></table></div>
+    <p class="note">The actual board and its damage are used only to score this table. Freeze and jam are left out of it.</p>
+  </section>
+
+  <section id="results" aria-label="Measured results">
+    <h2>Measured on simulated boards the model had not seen</h2>
+    <!--RESULTS-->
+  </section>
+</main>
+<footer><p>Everything on this page is simulated: the boards, the camera, the motion and the controller. The clock on the line pauses while your browser runs the model, so a slow phone does not cause a false timeout.</p></footer>
+<script type="application/json" id="data">/*DATA*/</script>
+<script type="text/plain" id="wasm">/*WASM*/</script>
+<script id="lib">/*LIB*/</script>
+<script id="zxing">/*ZXING*/</script>
+<script id="worker">/*WORKER*/</script>
+<script>/*THREE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # What would make PCB Trace a stronger digital twin?
 
-The strongest next demonstration is to move two labeled carriers out of order, then show the measured identity, PLC decision and final bin on the same timeline. The current project demonstrates each part in simulation. The next step is to connect them to the same moving object.
+R1.9 finished steps 1 and 4 below in simulation. Each image is now tied to a simulated carrier, and verdicts come from board pixels. See [Inspection](INSPECTION.md). The strongest next step is step 2, a measured test with a real camera. Making the model hold up in unfamiliar light comes next: it rejected or reviewed 228 of 400 good boards there.
 
 ## New evidence in R1.8.1
 
@@ -29,7 +29,9 @@ On Windows with OIP headless installed, run `python -m station.motion` to recons
 
 The effort estimates assume the current Windows stack and access to a webcam. Each stage can stand alone in an interview.
 
-### 1. Bind identity to the moving carrier · 1–2 days
+### 1. Bind identity to the moving carrier · done in R1.9
+
+The reinserted carrier and split-screen recording described here were not done. The original plan follows.
 
 Replace the tray iterator in [the bench](../station/bench.py) with a manifest keyed by a body ID at spawn. At the scanner, locate the single body intersecting the gate and request its label image. Preserve the expected pocket, the body, the decoded label, and the fixture verdict as separate fields. Keep ground truth outside the release logic. Test a normal batch, a swapped pair, a duplicate serial, a masked label, a reinserted carrier and two bodies in the scan zone. Require a unique confirmed exit or an explicit unresolved disposition per admitted body. Reject ambiguous reader events.
 
@@ -45,9 +47,8 @@ For a fuller physical twin, measure a small belt or sliding carrier between two 
 
 Vary speed, spacing, verdict delay and observer cadence over fixed, recorded scenarios. Preserve the controller's current interlocks. Test with both ordinary and deliberately delayed messages. Show where throughput improves, where good boards get unnecessary review and where the line stops. Choose an operating point on development runs and retest on untouched cases. Publish raw events, medians and worst cases. Do not infer a universal safe speed from a simulated sweep.
 
-### 4. Replace fixture verdicts with measured defects · 2–4 days for a baseline
+### 4. Replace fixture verdicts with measured defects · done on synthetic boards in R1.9
+
+R1.9 used its own rendered boards and did not use DeepPCB. The original plan follows.
 
 Start with aligned image differencing and connected components on [DeepPCB](https://github.com/tangsanli5201/DeepPCB). The dataset has 1,500 image pairs, six defect classes and some artificial defects. Respect the dataset terms and keep images out of this repo unless redistribution is authorized. Keep related boards together across splits. Report detection precision and recall by defect, false accepts and inference latency. Evaluate good-board rejection only with a defensible independent good-board set. Keep an uncertain result on review. Separate defect decisions from identity errors in the evidence.
-
-These skills overlap with the inspection equipment, computer vision, PLC and database responsibilities described on [ViTrox's engineering careers page](https://jobs.vitrox.com/career-explore/index.php?cat=rd&job=37). For immediate applications, show the swap stop and sampling experiment first. Add camera and physical validation figures only after measuring them.
-

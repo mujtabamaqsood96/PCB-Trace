@@ -1,0 +1,4 @@
+-r requirements-trace.txt
+onnxruntime==1.32.0
+onnx==1.24.0
+mini-racer==0.14.1

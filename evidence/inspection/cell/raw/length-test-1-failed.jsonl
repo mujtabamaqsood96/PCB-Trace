@@ -1,0 +1,2 @@
+{"run":"20261231-222710-batch","job":1,"scenario":"inspect-batch","engine":"CODESYS IDE","n":0,"ms":1047,"step":6,"hr":[16,1,2,0,0,0,0,0,0,1],"q":[9,21578,2,0,257,0,0,0,0,0],"bins":[0,0]}
+{"run":"20261231-222710-batch","job":1,"scenario":"inspect-batch","engine":"CODESYS IDE","n":1,"ms":1703,"step":23,"hr":[16,0,3,0,0,0,0,0,0,1],"q":[16,21578,3,0,437,0,0,0,0,0],"bins":[0,0]}

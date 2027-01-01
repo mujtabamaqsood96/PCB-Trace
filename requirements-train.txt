@@ -1,0 +1,4 @@
+# Retraining only. Inference, tests and the demo do not need torch.
+--extra-index-url https://download.pytorch.org/whl/cu128
+-r requirements-inspect.txt
+torch==2.11.0+cu128

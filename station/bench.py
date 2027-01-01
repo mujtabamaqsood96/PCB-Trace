@@ -18,7 +18,15 @@ def require(ok, message):
         raise RuntimeError(message)
 
 
-def run(native=False, cases=('swap','freeze','batch')):
+def run(native=False, cases=('swap','freeze','batch'), inspect=False):
+    if inspect:
+        # Loaded only on request. The default bench never imports the model.
+        from .inspection.binding import Station, bodies
+        from .inspection.pipeline import Inspector
+        from .inspection.scenarios import OUT as BOARDS, crowded_scene
+        trays=json.loads((BOARDS/'trays.json').read_text())
+        inspector=Inspector()
+        inspector(cv2.imread(str(BOARDS/trays['batch'][0]))[:,:,::-1])  # warm up before the PLC timers run
     if not __debug__:
         raise RuntimeError("Assertions required for the OIP driver")
     if native:
@@ -77,11 +85,12 @@ def run(native=False, cases=('swap','freeze','batch')):
         for case in cases:
             # Fixed input tray. A swap moves the second image ahead of the first.
             order=[2,1,3,4] if case=='swap' else [1,2,3,4]
-            images=iter([cv2.imread(str(OUT/'labels'/f'tray-{i}.png'),0) for i in order])
+            images=None if inspect else iter([cv2.imread(str(OUT/'labels'/f'tray-{i}.png'),0) for i in order])
             results=iter([(41,1 if case=='swap' else 2),(42,1),(43,1),(44,1)])
-            plant=Plant()
+            camera=Station([BOARDS/i for i in trays[case]],inspector,read) if inspect else None
+            plant=Plant(crowded_scene()) if inspect and case=='crowded' else Plant()
             job=job%65535+1
-            meta=dict(run=name+'-'+case,job=job,scenario=case,engine='Control Win' if native else 'CODESYS IDE')
+            meta=dict(run=name+'-'+case,job=job,scenario='inspect-'+case if inspect else case,engine='Control Win' if native else 'CODESYS IDE')
             start=time.monotonic()
             n=0
             def sample(q):
@@ -108,11 +117,18 @@ def run(native=False, cases=('swap','freeze','batch')):
                 if q[4]&7==2:
                     gate=q[5]&255
                     pocket=gate-40
-                    observed=read(next(images))
-                    result,code=next(results)
-                    message=[pocket,job,pocket+(code<<8),observed,result,job]
+                    if camera:
+                        # Label and verdict come from one image. The result field names the
+                        # request being answered, so the PLC's own label check stays decisive.
+                        reply=camera.inspect(pocket,bodies(plant.state))
+                        if reply:message=[pocket,job,pocket+(reply[1]<<8),reply[0],gate,job]
+                    else:
+                        observed=read(next(images))
+                        result,code=next(results)
+                        message=[pocket,job,pocket+(code<<8),observed,result,job]
                 q=advance(word,stride,packet=message)
                 sample(q)
+                if camera:camera.track(bodies(plant.state))
                 if message or q[4]&7 in (5,6): print(case,plant.step,q,flush=True)
                 if case=='freeze' and plant.step>=90:
                     require(word&1 and plant.speed>0,'Freeze must occur in motion')
@@ -126,6 +142,11 @@ def run(native=False, cases=('swap','freeze','batch')):
                     plant.advance(0,60)
                     require(abs(plant.speed)<.001 and abs(plant.sortspeed)<.001,'Plant moving')
                     break
+                if camera and q[4]&7==5:
+                    # Only a label that differs from the expected ID may stop this bench.
+                    seen=camera.captures[-1] if camera.captures else {}
+                    require(q[4]&255==165 and seen and seen['label'] not in (0,None,40+seen['pocket']) and not q[0]&15,('Unexpected fault',q,seen))
+                    break
                 if q[4]&7==5:
                     require(case=='swap' and q[4]&255==165 and q[5]==41+256*42
                             and not q[0]&15 and not q[9]&255,('Unexpected fault',q,hr))
@@ -133,6 +154,11 @@ def run(native=False, cases=('swap','freeze','batch')):
                 if q[4]&7==6:
                     q=advance(steps=10)
                     sample(q)
+                    if camera:
+                        released=sum(c['code']==1 and c['label']==40+c['pocket'] for c in camera.captures)
+                        require(plant.empty and [plant.tags[k] for k in ('PassDone','ReviewDone')]==[released,4-released]
+                                and q[9]&255==released+16*(4-released),('Exit audit',q,plant.tags))
+                        break
                     require(case=='batch' and q[9]&255==19 and q[0]>>8==68 and plant.empty
                             and plant.tags['ReviewDone']==1 and plant.tags['PassDone']==3,('Exit audit',q,plant.tags))
                     break
@@ -145,7 +171,8 @@ def run(native=False, cases=('swap','freeze','batch')):
                 page=post(2+i%16)
                 require(page[9]==total,'Event buffer changed during read')
                 events.append([i%65536,*page[5:9]])
-            save(events=events,summary=info,stopped=not (abs(plant.speed)>.001 or abs(plant.sortspeed)>.001))
+            extra=dict(captures=camera.captures,manifest={k:v.name for k,v in camera.manifest.items()}) if camera else {}
+            save(**extra,events=events,summary=info,stopped=not (abs(plant.speed)>.001 or abs(plant.sortspeed)>.001))
             print(case,events,flush=True)
             if q[4]&7==5:recover()
         require(plc.write_multiple_registers(0,[0]*10),'Final clear failed')
@@ -155,5 +182,11 @@ def run(native=False, cases=('swap','freeze','batch')):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--local-control-win',action='store_true')
-    run(parser.parse_args().local_control_win)
+    parser.add_argument('--inspect',action='store_true',help='verdicts from board images bound to OIP bodies')
+    parser.add_argument('--case',action='append',help='with --inspect: run only this case')
+    args=parser.parse_args()
+    if args.inspect:
+        from .inspection.scenarios import CASES
+        run(args.local_control_win,args.case or CASES,True)
+    else:run(args.local_control_win)
 

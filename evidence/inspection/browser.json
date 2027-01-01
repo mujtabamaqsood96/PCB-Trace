@@ -1,0 +1,16 @@
+{
+ "boards": 240,
+ "browser": "msedge 159.0.4402.78",
+ "same_code": 240,
+ "same_image": 240,
+ "same_label": 240,
+ "same_site": 240,
+ "max_probability_gap": 2.9552200843108167e-06,
+ "codes": {
+  "1": 95,
+  "2": 119,
+  "3": 18,
+  "": 8
+ },
+ "browser_model_ms_median": 262.70000000000005
+}

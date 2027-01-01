@@ -1,116 +1,66 @@
-# PCB Trace · Virtual commissioning of an inspection cell
+# PCB Trace
 
-[![Evidence audit](https://github.com/mujtabamaqsood96/PCB-Trace/actions/workflows/evidence.yml/badge.svg)](https://github.com/mujtabamaqsood96/PCB-Trace/actions/workflows/evidence.yml) [Latest release](https://github.com/mujtabamaqsood96/PCB-Trace/releases/latest) · [Engineering roadmap](docs/ROADMAP.md)
+**A PASS for one circuit board can release a different, defective one. This simulated inspection line reads each board's label, inspects its pixels, and stops when they do not match.**
 
-**A PASS for board 041 arrives while board 042 is at the gate. What stops the wrong board from leaving?**
+![The line stops a swapped board, then a trained model finds a removed capacitor](docs/media/break-the-cell.gif)
 
-[48-second video](https://github.com/mujtabamaqsood96/PCB-Trace/releases/download/v1.8.1/walkthrough.mp4) · [Download carrier replay](https://github.com/mujtabamaqsood96/PCB-Trace/releases/download/v1.8.1/Carrier-Replay.html) · [Download dashboard](https://github.com/mujtabamaqsood96/PCB-Trace/releases/download/v1.8.1/PCB-Trace.html) · [Reproduce R1.8](docs/TRACE.md) · [Controller source](plc/hmi/Trace.st)
+| Simulated test | Without the new check | With it |
+|---|---:|---:|
+| Wrong boards released, [R1.8 PLC trials](evidence/trace/outputs.csv) | 40 of 40, trusting order | **0 of 40**, reading labels |
+| Defective boards passed by inspection | 373 of 800, image differencing | **8 of 800**, trained model |
+| Good boards rejected by inspection | **2 of 800**, image differencing | 4 of 800, trained model |
 
-The CODESYS controller checks the label, job, pocket and inspection result before it moves the sorter. An ID mismatch stops the cell. An unreadable label sends the carrier to review. A frozen sensor stream stops motion even when an observer keeps polling.
+**Try it:** download [Break the Cell.html](Break%20the%20Cell.html) and double-click it. It works offline on a computer or phone. Remove a part, swap two boards or freeze the camera, and the trained model and PLC logic respond live. [Watch the 60-second video](evidence/inspection/demo/walkthrough.mp4).
 
-### Can a dashboard miss an exit?
+Everything here is simulation. The model is weak in light it was not trained on: it wrongly rejected 109 of 400 good boards there and sent 119 more to review. [Full results](evidence/inspection/results.md) · [How it all works, in plain language](docs/EXPLAIN.md)
 
-Open **Carrier-Replay.html** in a browser. Select **Every recorded sample**, then the even and odd sampling options. The observer sees four, one or three exit pulses. The PLC still counts four. Jump to a missed pulse to see the carrier at the beam.
+## How it fits together
 
-[![Replay of body C1 at the review exit and C2 on the conveyor](evidence/trace/motion.png)](https://github.com/mujtabamaqsood96/PCB-Trace/releases/download/v1.8.1/Carrier-Replay.html)
-
-R1.8.1 adds an offline replay of the R1.8 commands. OIP reproduced [117 carrier positions](evidence/trace/motion.csv) across 83 samples. A geometry check agreed with all 332 recorded beam bits. The observer experiment resamples that archive. It does not change the PLC task or measure a real factory network. [Method and limitations](docs/ROADMAP.md)
-
-### Verification results
-
-| R1.8 experiment | Recorded outcome |
-|---|---|
-| [60 generated Data Matrix presentations](evidence/trace/inputs.csv) | The order-only block issued 40 wrong-board releases. The reader-based logic issued zero. All 20 visible swaps stopped and all 20 masked labels went to review. |
-| [10 additional controller challenges](evidence/trace/outputs.csv) | Covered stale results, replay, a disputed verdict, a missing carrier, a jam and a frozen input stream. |
-| [CODESYS IDE simulation + OIP headless](evidence/trace/cell.jsonl) | Four strokes, three pass exits and one review. Both OIP bin counts agreed. The client observed the frozen-input stop after 406 ms. |
-| [SQLite history and local services](evidence/trace/services.json) | A browser followed a new run and an OPC UA subscription received updated counts. A [write attempt](evidence/trace/opc.json) was rejected. |
-
-The challenge set deliberately contains 40 wrong boards. These are simulated release requests. Inspection verdicts are fixtures. The image reader decodes identities and does not classify PCB defects.
-
-![PCB Trace dashboard with board 041, its Data Matrix label, command and confirmed review exit](evidence/trace/station.png)
-
-### Earlier integration and routing experiments
-
-**Would you release board 041 on a PASS for 042?** A simulated inspection station finishes two jobs out of order. This project replays that mistake, tests two alternatives, and follows each decision through to its exit sensor.
-
-**R1.4 · All 32 acceptance cases passed across the recorded revisions.** [Verification report](docs/ADVANCED.md) · [Integrated HMI](plc/hmi/PCB-HMI-Integrated.project) · [Desktop scene](scene/PCB-Line.oip) · [Live trace](evidence/commissioning/20261229-031411-desktop.csv)
-
-The clean checkout ran the four-carrier batch on Control Win and Open Industry Project in 15.672 seconds. The same release interlock passed 1,864 comparisons across 466 CODESYS simulation scans. The [scan table](evidence/advanced/comparison.csv) pairs each PLC output with its expected value. The [acceptance log](ACCEPTANCE_TESTS.csv) identifies the revision and evidence for every case.
-
-**R1.3 · Live HMI and fault tests** · [Commissioning report](docs/FAULT_TESTS.md) · [CODESYS HMI project](plc/hmi/PCB-HMI-Commissioning.project) · [OIP desktop scene](scene/PCB-Line.oip)
-
-A batch started from Cell_HMI on Control Win routed four carriers to the correct exits in 15.531 s. The PLC blocked four duplicate requests. Stopping the PLC during travel left two carriers stationary in OIP. A separate Control Win test with OIP headless verified that reconnecting at an occupied gate leaves the fault latched. [See the timing limitation](docs/FAULT_TESTS.md) before interpreting the results.
-
-[Open the native HMI guide](docs/HMI.md) · [Watch the HMI recovery batch](evidence/hmi/recovery-batch.mp4)
-
-[Watch the live CODESYS sorter](evidence/live/PCB-ControlWin.mp4) · [Read the live test report](evidence/live/README.md) · [Open the standalone replay](PCB%20Replay.html) · [Watch the 47-second walkthrough](evidence/PCB-incident.mp4) · [Compare the results](evidence/evaluation/summary.csv) · [See test status](ACCEPTANCE_TESTS.csv)
-
-![Replay paused with 041 under the reader and 042's result in hand](evidence/replay.png)
-
-### A two-minute demonstration
-
-1. Open **PCB Replay.html** in a browser. The clock begins at 3.00 s, before the first decision. Select **A** and press Play. The first PASS releases the wrong board.
-2. Select **C** and replay. At 3.30 s the matching FAIL arrives. The line sends 041 to review and releases 042. Select either board and use **Jump to result** to inspect the evidence.
-3. Choose **Late good board**. Compare B and C. Immediate review protects identity but costs a good board when a valid PASS arrives 300 ms late.
-4. Choose **False PASS**. Even C releases a defective board if the inspection verdict itself is wrong. The quality labels are available only to the scorer.
-5. Use the arrow keys to move 50 ms, keys 1 and 2 to select boards, or the slider to seek. Export trace saves the complete selected scenario as JSON. The video slows some steps and holds frames for readability. Use the displayed clock for simulated timing.
-
-### Results from the Python reference model
-
-The benchmark uses 100 identical workload sets for each policy, with 100 boards per set. Each policy sees 9,000 good boards and 1,000 defective boards. All 30,000 simulated board executions have a recorded exit. An independent [audit](tests/test_evaluation.py) checks message provenance, exit timing, order and totals against the compressed log.
-
-| Policy | Defects passed | Good boards reviewed | Wrong result used | 95th percentile wait |
-|---|---:|---:|---:|---:|
-| A · Oldest result | 624 / 1,000 | 805 / 9,000 | 4,644 / 9,795 | 0 ms |
-| B · Match immediately | 0 / 1,000 | 300 / 9,000 | 0 / 9,400 | 0 ms |
-| C · Match within 500 ms | 0 / 1,000 | 200 / 9,000 | 0 / 9,600 | 300 ms |
-
-Waiting reduced good-board reviews by one third relative to B. All 100 saved reviews came from the 20 reordered workloads. The median paired throughput change across all workloads was **0 good boards/min** (range −0.2427 to +2.9340). For reordered workloads alone the median gain was 2.4555. A late or missing final message can slow the drain. Normal delivery produced identical outcomes across all policies.
-
-These are deliberately elevated synthetic stresses. Each workload has ten defects and one of five message patterns, two arrival spacings and one of ten reserved seeds (101–110). A is a deliberately weak FIFO baseline. The benchmark assumes truthful verdicts and reliable serials. The wrong-verdict counterexample is tested separately. No performance on real production equipment is implied.
-
-[Workload manifest](evidence/evaluation/manifest.json) · [Inputs](evidence/evaluation/plans.json) · [Scoring key](evidence/evaluation/truth.json) · [Run records](evidence/evaluation/runs.csv) · [Board histories](evidence/evaluation/boards.csv) · [Events](evidence/evaluation/events.jsonl.gz) · [Paired differences](evidence/evaluation/paired.csv)
-
-### Original 3D tests through R1.4
-
-Open Industry Project (OIP) simulates an infeed, a reversing sorter, presence sensors, two independent exit beams and collection counters. Flat cartons represent PCB carriers. The PCB artwork in the replay is schematic. There is no camera, barcode reader or real PCB inspection. The [fixture](plc/inspection_fixture.st) generates result IDs in order 042, 041, 044, 043. The PLC infers gate identity from the ordered pocket count. The [controller](plc/controller.st) implements a four-carrier demonstration of C. The Python model covers the broader message and identity tests.
-
-| Test layer | Observed result |
-|---|---|
-| [OIP embedded ST](scene/PCB-Check.oip) | [Four decisions](evidence/oip/two-incidents.csv) in order REVIEW, PASS, PASS, PASS. The two late results each took 300 ms at the gate. Both collection counters agreed with the three pass and one review sensor counts. |
-| [Blocked sorter](evidence/oip/jam.csv) | One decision, fault 21, zero exits. Acknowledge and repeated Start did not move the line. An invalid reset incremented the denial count. |
-| [Empty-line recovery](evidence/oip/stop-recovery.csv) | Deliberate stop after the last carrier cleared. Acknowledge, check and reset left the line stationary. Separate Start completed a second batch. |
-| [Original Modbus bench](docs/compatibility/README.md) | CODESYS Control Win and OIP desktop ran two direct ten-cycle conveyor tests. [Watch the direct bench](docs/compatibility/ControlWin/T22-direct-modbus.mp4). |
-| [External PCB project](plc/PCB-Inspector.project) | CODESYS generated code with [zero errors or warnings](evidence/live/build.log). Two [live runs](evidence/live/README.md) confirmed all eight routes by exit sensor. A separate jam test rejected reset. Loss of OIP polling inhibited motion. |
-
-**A recovery failure worth reproducing.** Stop at OIP step 5, before the first item crosses the entry sensor. All four presence beams can be clear while a carrier remains on the belt. Falsely confirming an empty line allowed a restart with [five items collected and four exits credited](evidence/oip/invalid-clearance.csv). The [guarded offline variant](scene/PCB-Guarded.oip) also checks spawned count against both collection counts. It [refused the false reset](evidence/oip/protected-clearance.csv) and [accepted an empty-line restart](evidence/oip/protected-restart.csv). A carrier removed manually without a collection count requires clearing the simulation. This extra check is limited to the embedded variant. The external PLC needs an operator to account for all outstanding carriers. Recovery never automatically restarts motion.
-
-### Reproduce the tests
-
-The HTML file is self-contained and works offline. For the source tests, use Windows, Python 3.11 or newer, and a separate virtual environment. Run from the project root.
-
-```powershell
-py -3 -m venv .venv
-$python = ".\.venv\Scripts\python.exe"
-& $python -m pip install -r requirements-trace.txt
-& $python -m pytest -q
-& $python export_replay.py
-& $python tests\replay_smoke.py
-& $python tools\check_cell.py
+```mermaid
+flowchart LR
+  subgraph Station["Vision station (Python)"]
+    IMG["Board image"] --> ID["Read Data Matrix label"]
+    IMG --> CNN["Compare 16 parts with a golden board"]
+  end
+  OIP["Conveyor simulation<br/>(Open Industry Project)"] -- "which body is at the gate" --> IMG
+  ID -- "label" --> PLC["PLC program<br/>(CODESYS Structured Text)"]
+  CNN -- "1 pass, 2 fail, 3 uncertain" --> PLC
+  OIP -- "sensors" --> PLC
+  PLC -- "motors and sorter" --> OIP
+  PLC --> DB[("SQLite history")] --> UA["Dashboard and OPC UA"]
 ```
 
-The browser test uses locally installed Edge. The 3D test expects OIP 2026.12.13 in the per-user Programs folder. Each CSV row in the headless tests is a deterministic rerun ending at the stated physics step. To regenerate the benchmark in an empty copy, omit the evidence/evaluation directory in that copy and run `python evaluate_line.py freeze`, then `python evaluate_line.py run`. The freeze stage refuses to overwrite existing data. The evaluator uses only the Python standard library. The optional recording script uses FFmpeg and Edge.
+The PLC makes the release decision. It passes a board only when the label, position, batch and verdict all agree. A wrong label stops the line. An unreadable label, an uncertain verdict or no verdict within 500 ms sends the board to review. If camera frames stop for 400 ms, everything stops.
 
-Use the [R1.4 instructions](docs/ADVANCED.md) for the integrated HMI and PLC tests. The [R1.3 instructions](docs/FAULT_TESTS.md) and [original commissioning instructions](docs/COMMISSIONING.md) cover the earlier controllers. Run `python tools/verify_faults.py` to check the archived fault traces. See [release verification](evidence/verification.md) for the clean extraction test. The [original specification](PROJECT_SPEC.md) describes planned features as well as delivered ones. The acceptance CSV records actual coverage.
+## What was tested
 
-### Résumé wording for the verified scope
+| Test | Result |
+|---|---|
+| [Held-out boards](evidence/inspection/results.md) | 1,600 in normal light and 800 in hard light, scored once after thresholds were fixed |
+| [Connected runs](docs/INSPECTION.md#connected-runs) of CODESYS simulation with OIP | 27 boards in 8 cases. No board passed under the wrong identity. One of four defective boards passed, a solder bridge the model missed |
+| [Browser against Python](evidence/inspection/browser.json) | Same verdict on 240 of 240 boards |
+| [Browser PLC port against the real PLC program](tests/test_demo.py) | Same decisions on all 70 recorded trials. The port is not the PLC |
 
-- Built a CODESYS and Open Industry Project virtual PCB cell with Data Matrix identification, SQLite traceability and OPC UA monitoring. Reduced wrong-board release requests from 40 to zero across 60 simulated label trials.
+Not tested: real boards, a real camera, PLC hardware or a safety function. Two long connected sessions failed on a lost reply, and the cause was not found. Three more stopped at once because the laptop had slowed down. [Details](docs/INSPECTION.md#connected-runs)
 
-- Built and tested a CODESYS Structured Text release interlock against 40 input sequences and four timer scenarios, with zero mismatches across 1,864 output checks in PLC simulation.
+## Run it
 
-- Built a Python PCB inspection simulator and compared three routing policies across 30,000 simulated board executions. ID matching with a 500 ms hold reduced unnecessary reviews from 300 to 200 versus immediate matching.
-- Integrated a CODESYS Structured Text controller with Open Industry Project over Modbus TCP, verified eight simulated carrier routes using exit sensors, and tested jam recovery and loss of simulator polling.
+Use Windows and Python 3.12.
 
-OIP parts include the MIT license in each scene. The replay embeds [Inter and its font license](static/vendor/inter-LICENSE.txt). Engineering software is installed separately. This is a virtual teaching cell with no machine safety certification.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-inspect.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m station.inspection.evaluate
+```
 
+The last command redraws and rescores all 2,400 held-out boards and compares every count with the saved results. It takes about two minutes on a 28-thread PC. `python -m station.demo` rebuilds the demo page.
+
+## Read more
+
+- [Inspection method, results and connected runs](docs/INSPECTION.md)
+- [PLC message contract and R1.8 traceability](docs/TRACE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Earlier releases, from R1.0 to R1.8.1](docs/HISTORY.md)
+
+The demo embeds [three.js](static/vendor/threejs-LICENSE.txt), [zxing-wasm](static/vendor/zxing-wasm-LICENSE.txt) and [Inter](static/vendor/inter-LICENSE.txt) under their own licenses. CODESYS and Open Industry Project are installed separately.

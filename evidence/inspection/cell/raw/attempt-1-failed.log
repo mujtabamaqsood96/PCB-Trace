@@ -1,0 +1,36 @@
+T:\Project\Project DT\.cache\20261231-214545-cell.jsonl
+batch 261 [4484, 21578, 17, 1, 259, 10537, 297, 586, 230, 0]
+batch 448 [8836, 21578, 26, 2, 259, 10794, 298, 658, 231, 1]
+batch 822 [13188, 21578, 46, 3, 259, 11051, 299, 732, 229, 2]
+batch 1009 [17540, 21578, 55, 4, 259, 11308, 300, 804, 247, 3]
+batch 1128 [17536, 21578, 60, 4, 262, 11308, 300, 804, 247, 4]
+batch [[0, 113, 2, 0, 0], [1, 260, 10, 41, 0], [2, 271, 12, 41, 41], [3, 281, 14, 41, 41], [4, 317, 2, 41, 41], [5, 349, 10, 42, 0], [6, 360, 12, 42, 42], [7, 368, 14, 42, 42], [8, 405, 2, 42, 42], [9, 546, 10, 43, 0], [10, 557, 12, 43, 43], [11, 566, 14, 43, 43], [12, 602, 2, 43, 43], [13, 634, 10, 44, 0], [14, 646, 12, 44, 44], [15, 655, 14, 44, 44], [16, 692, 7, 44, 44]]
+swap 261 [16, 21578, 78, 1, 677, 10793, 297, 1546, 249, 0]
+swap [[17, 899, 2, 0, 0], [18, 1047, 10, 41, 0], [19, 1059, 20, 41, 42]]
+duplicate 261 [4484, 21578, 102, 1, 771, 10537, 297, 586, 230, 512]
+duplicate 448 [4368, 21578, 111, 2, 933, 10538, 298, 1618, 269, 513]
+duplicate [[21, 1187, 2, 0, 0], [22, 1334, 10, 41, 0], [23, 1345, 12, 41, 41], [24, 1354, 14, 41, 41], [25, 1390, 2, 41, 41], [26, 1422, 10, 42, 0], [27, 1435, 20, 42, 41]]
+masked 261 [4484, 21578, 135, 1, 1027, 10537, 297, 586, 249, 256]
+masked 448 [4614, 21578, 144, 2, 1027, 42, 298, 6290, 247, 257]
+masked 822 [9092, 21578, 164, 3, 1027, 11051, 299, 732, 228, 273]
+masked 1009 [9220, 21578, 173, 4, 1027, 11308, 300, 804, 249, 274]
+masked 1128 [13440, 21578, 178, 4, 1030, 11308, 300, 804, 249, 275]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "T:\Project\Project DT\station\bench.py", line 190, in <module>
+    run(args.local_control_win,args.case or CASES,True)
+  File "T:\Project\Project DT\station\bench.py", line 171, in run
+    page=post(2+i%16)
+         ^^^^^^^^^^^^
+  File "T:\Project\Project DT\station\bench.py", line 55, in post
+    val=image()
+        ^^^^^^^
+  File "T:\Project\Project DT\station\bench.py", line 41, in image
+    require(q and q[1]==21578,('Wrong test PLC or no response',q))
+  File "T:\Project\Project DT\station\bench.py", line 18, in require
+    raise RuntimeError(message)
+RuntimeError: ('Wrong test PLC or no response', None)
+10026 Connected
+54827 Disconnected
+55503 closed

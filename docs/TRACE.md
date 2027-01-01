@@ -10,7 +10,7 @@ Save the standalone HTML and open it in a browser. Choose **Swapped label** firs
 |---|---|---|
 | Read | [OpenCV and ZXing-C++](../station/reader.py) read Data Matrix pixels. Only one recognized PCB-041 through PCB-044 symbol is accepted. | Generated labels. No physical camera was used. |
 | Control | [Trace.st](../plc/hmi/Trace.st) calls the existing [release block](../plc/ReleasePermission.st) in the CODESYS 20 ms task. | SP22 Patch 6 IDE simulation for R1.8. The [native Control Win and desktop test](ADVANCED.md) covers R1.4. |
-| Motion | [Bench](../station/bench.py) exchanges sensor and actuator words through [an IDE Modbus adapter](../tools/trace_sim.py). OIP headless computes motion and beam states. | The fixture tray is independent of the expected ID. Labels are separate images, with no camera tracking of the simulated cartons. |
+| Motion | [Bench](../station/bench.py) exchanges sensor and actuator words through [an IDE Modbus adapter](../tools/trace_sim.py). OIP headless computes motion and beam states. | The fixture tray is independent of the expected ID. Labels are separate images, with no camera tracking of the simulated cartons. The opt-in `--inspect` mode added in R1.9 binds [images to bodies](INSPECTION.md#tie-the-image-to-the-carrier). |
 | History | [SQLite](../station/history.py) stores samples, commands, exits and events. [FastAPI](../station/dashboard.py) and an [OPC UA gateway](../station/gateway.py) read its contents. | Local, read-only reporting. The OPC UA server is a Python mirror. No native CODESYS OPC UA claim. |
 
 The OIP adapter deterministically reruns the scene to each successive physics step. PLC timers run in real time. Python process startup, scheduling and communications affect observed times. This is an engineering demonstration with simulated faults. It has no machinery safety rating.
@@ -114,7 +114,7 @@ All offsets start at zero. FC16 writes a single consistent ten-word block. FC04 
 | 0 | Sensor bits 0–4 for gate, entry, pass, review and Ready |
 | 1 | Low byte for Start, acknowledge, confirm, reset, jam and stop bits. High byte selects the diagnostic page |
 | 2–4 | Fresh frame sequence, message sequence and message job |
-| 5 | Pocket in low byte. Code in high byte, with 0 absent, 1 pass, 2 fail and 3 disputed |
+| 5 | Pocket in low byte. Code in high byte, with 0 absent, 1 pass, 2 fail and 3 disputed. From R1.9 code 3 also means the image inspection was uncertain. Both go to review with reason 11 |
 | 6–9 | Decoded label, result ID, source job and active job tag |
 
 IR0 holds command bits, stroke and duplicate counts. IR1 is 21578. IR2 echoes the frame. IR3 echoes the page and low message byte. IR4 holds the state and alarm. Page 0 IR5–9 contain gate and read IDs, result and verdict, packed counters and reason, gate hold time and exit counts. Page 1 IR5–9 contain job, discard count, full message acknowledgement, fault age and event count. Pages 2–17 return the ring slot's scan number, event kind, expected ID, observed ID and the current event count.
