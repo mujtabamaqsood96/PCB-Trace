@@ -1,4 +1,6 @@
-# Project DT · Conveyor compatibility check
+# R1 · Conveyor connection test
+
+Before building the line, this test checked that the 3D conveyor and the PLC could exchange signals over Modbus TCP.
 
 ## Findings
 
@@ -11,7 +13,7 @@
 
 The [read-only recorder](../../tools/observe_controlwin.py) sampled holding register 0 and input registers 0–4 over a separate TCP connection. It issued no commands. [Windows still showed the direct OIP connection after the recorder exited](ControlWin/oip-only-endpoints.txt). OIP reported FC16 writes and FC04 reads. The [checker](../../tools/check_controlwin.py) verified each feed, gate event, stop, release, gate clearance and exit transition, counter progression, fault status and a final stop lasting at least 0.95 s. Both runs ended with both commands off and fault zero. The traces include idle time before OIP connected. The first recording method produced black frames. The 39-second silent clip covers the repeat run at normal speed.
 
-The programmed hold is 500 ms. The two register reads occur sequentially, and a short command edge can appear one sample before its sensor edge. Observed holds ranged from 468 to 562 ms. They measure sampled command intervals. These tests establish local interoperability with simulated cartons. They do not measure physical braking, safety performance or network latency.
+The programmed hold is 500 ms. The two register reads occur sequentially, and a short command edge can appear one sample before its sensor edge. Observed holds ranged from 468 to 562 ms. They measure sampled command intervals. These tests show that the two programs work together with simulated cartons. They do not measure physical braking, safety performance or network latency.
 
 | Component | Evidence |
 |---|---|
@@ -66,7 +68,7 @@ To repeat on the same isolated bench, close any diagnostic server, open the test
 - [Conveyor-offline.oip](Conveyor-offline.oip) — 48 assertions passed. One beam, feeder count and discharge counter. [Test record](offline-test.json).
 - [Controller-check.oip](Controller-check.oip) — 39 assertions passed. Two beams and the [Structured Text test logic](PLC_PRG.st). Ten stop commands, ten releases and ten exit clearances. All ten command holds measured 500 ms on the simulated clock. The tenth exit cleared at 33.5367 simulated seconds. These are command intervals, not physical braking times. [Cycle log](internal-cycles.csv) and [raw checks](logic-test.json).
 - [Python loopback diagnostic](python-self-test.json) — Python client and Python server on localhost port 15020. This only tests the diagnostic harness.
-- [Conveyor-external.oip](Conveyor-external.oip) — loaded in OIP desktop with the external Modbus client selected. The first attempt [timed out](first-attempt-timeout.json) while the connection confirmation was pending. On the [successful retry](external-client-to-python.json), OIP connected to a temporary **Python** Modbus TCP server on 127.0.0.1 port 502. Across 1,739 holding-register writes, the test program observed ten gate arrivals, issued ten stop and release commands and observed ten trailing exit edges. The final exit came 34.672 wall-clock seconds after the first write. The median hold command interval was 507.5 ms. No velocity sensor was instrumented, so these are command intervals. The Python server closed after the run. This establishes interoperability with that server only.
+- [Conveyor-external.oip](Conveyor-external.oip) — loaded in OIP desktop with the external Modbus client selected. The first attempt [timed out](first-attempt-timeout.json) while the connection confirmation was pending. On the [successful retry](external-client-to-python.json), OIP connected to a temporary **Python** Modbus TCP server on 127.0.0.1 port 502. Across 1,739 holding-register writes, the test program observed ten gate arrivals, issued ten stop and release commands and observed ten trailing exit edges. The final exit came 34.672 wall-clock seconds after the first write. The median hold command interval was 507.5 ms. No velocity sensor was instrumented, so these are command intervals. The Python server closed after the run. This result applies to that server only.
 
 Run `tools\verify_oip.ps1` from the project directory to rerun the two internal OIP tests and validate the external archive. All three archives include their parts. The test generator uses catalog components from OIP’s [Carton Transfer example](https://github.com/Open-Industry-Project/Open-Industry-Project/blob/main/examples/machines/CartonTransfer.oip), with the [MIT license](OIP-LICENSE.txt). The original vendor example also passed [both included tests](carton-transfer-results.json).
 

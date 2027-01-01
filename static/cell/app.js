@@ -150,15 +150,16 @@
     put('msg', p.HasRead ? ['0', '1, pass', '2, fail', '3, uncertain'][p.LastVerdict] : 'None'); put('hold', `${Math.round(p.WaitMs)} ms`); put('reason', s === 3 || s === 1 || s === 6 ? Line.REASONS[p.Reason] || 'None' : 'None'); put('alarm', p.Alarm ? String(p.Alarm) : 'None');
   }
 
-  let before = 0, owed = 0, lastState = 0, unseen = 0, drawn = -1e9;
+  let before = 0, owed = 0, lastState = 0, unseen = 0, drawn = 0, rest = 0, drawing = false;
   function tick(t) {
     const dt = Math.min(.1, (t - before) / 1000 || 0); before = t; const hold = !ready || (cell.waiting && !cell.frozen); let moving = false;
     if (!hold) { owed = Math.min(owed + dt * demo.speed, .3 * demo.speed); while (owed >= .02) { owed -= .02; cell.scan(); moving = true; if (freezeAt && cell.plc.State === 1 && cell.plc.Passed + cell.plc.Reviewed >= freezeAt) { freezeAt = 0; cell.frozen = true; note('Camera frozen', 'you'); } if (cell.waiting && !cell.frozen) break; } }
     if (started && cell.now >= started) { started = 0; if (cell.plc.State === 0 || cell.plc.State === 6) note(`Start refused: ${cell.frozen ? 'no fresh camera frames' : cell.jam ? 'the sorter is jammed' : 'the line is not ready'}`, 'bad'); }
     if (cell.plc.State !== lastState) { lastState = cell.plc.State; show(); }
     panel(); unseen += dt;
-    // Software 3D: at most 8 frames a second, and one a second while the model needs the CPU.
-    if (scene && (!scene.soft || t - drawn >= (ready && !running ? 125 : 1000))) { drawn = t; scene.draw({ cell, order, selected, lamp: dim ? .12 : 1, dt: unseen, moving }); unseen = 0; } requestAnimationFrame(tick);
+    // Software 3D: finish one frame before starting the next, then leave the CPU free for twice as long as it took.
+    if (drawing && !scene.busy()) { drawing = false; rest = t + Math.max(60, 2 * (t - drawn)); }
+    if (scene && (!scene.soft || (!drawing && t >= rest && (t - drawn >= 1000 || (ready && !running))))) { drawn = t; drawing = scene.soft; scene.draw({ cell, order, selected, lamp: dim ? .12 : 1, dt: unseen, moving }); unseen = 0; } requestAnimationFrame(tick);
   }
 
   // Build the static parts of the page and connect the controls.

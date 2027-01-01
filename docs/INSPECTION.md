@@ -1,6 +1,6 @@
-# Pixel inspection in R1.9
+# Inspection
 
-Every board, defect and camera effect here is simulated. The figures describe this simulator. They do not estimate performance on real boards.
+Added in R1.9. Every board, defect and camera effect here is simulated, so the figures say nothing about real boards.
 
 ## From board to message code
 
@@ -50,13 +50,13 @@ See [results.md](../evidence/inspection/results.md) for the full tables, [boards
 
 - On the test set the CNN passed 8 of 800 defective boards and rejected 4 of 800 good ones. Differencing passed 373 of 800 and rejected 2 of 800. Rejection rates matched on validation and drifted slightly on test.
 - Seven of the CNN's eight misses were solder bridges.
-- Under hard lighting the CNN passed 11 of 400 defective boards but rejected 109 of 400 good ones, and 63 of 800 images were unusable. The model is not robust to lighting it has not seen. Labels were unreadable on 429 of those 800 images, and none was misread.
+- Under hard lighting the CNN passed 11 of 400 defective boards but rejected 109 of 400 good ones, and 63 of 800 images were unusable. The model does not cope well with lighting it has not seen. Labels were unreadable on 429 of those 800 images, and none was misread.
 
-The renderer was made harder once before the test set was opened, because the first version was too easy to separate the methods. The settings and model hashes were then written to [frozen.json](../evidence/inspection/frozen.json) before scoring. The matching git commit was made just after scoring, so the order rests on that file and not on the commit history.
+The renderer was made harder once before the test set was opened, because the first version was too easy to separate the methods. The settings and model hashes were then written to [frozen.json](../evidence/inspection/frozen.json) before scoring. The matching git commit was made just after scoring, so that file is the only record of the order.
 
 ## Tie the image to the carrier
 
-[binding.py](../station/inspection/binding.py) keeps a manifest from OIP body ID to image file. An entry is made when a body first appears. When the PLC asks for a board, the station lists the bodies inside a 0.82 m camera view over the gate.
+[binding.py](../station/inspection/binding.py) keeps a list that links each OIP body ID to its image file. An entry is made when a body first appears. When the PLC asks for a board, the station lists the bodies inside a 0.82 m camera view over the gate.
 
 - Exactly one body: its image supplies both the label and the verdict.
 - No body or more than one: nothing is sent, and the 500 ms timeout sends the board to review.
@@ -67,7 +67,7 @@ The message has three relevant fields. `MsgRead` is the ID decoded from the imag
 
 ## Connected runs
 
-`station.bench --inspect` ran eight cases against the unchanged PLC program in CODESYS IDE simulation, with OIP headless supplying motion. This is simulation throughout. No PLC hardware or camera was used.
+`station.bench --inspect` ran eight cases against the unchanged PLC program in CODESYS IDE simulation, with OIP headless supplying motion. No PLC hardware or camera was used.
 
 | Case | Outcome |
 |---|---|
@@ -86,7 +86,7 @@ The uncertain board was chosen because the model is unsure of it. It is the firs
 
 The first two attempts ran all eight cases in one session and failed. One Modbus request got no reply within 3 s, about 42 s after connecting, both times in the masked-label case. The masked-label case passed in a fresh session, and all eight cases passed when split into sessions of at most three. The cause was not found.
 
-Later attempts to repeat a long session without the masked label did not settle it. Three stopped within two seconds of starting with alarm 22, because samples arrived more than 400 ms apart. The laptop's CPU was running several times slower than normal around those runs. The watchdog did its job, but it means the connected bench needs a PC that is not throttled. All failed logs are in [raw](../evidence/inspection/cell/raw).
+Later attempts to repeat a long session without the masked label did not settle it. Three stopped within two seconds of starting with alarm 22, because samples arrived more than 400 ms apart. The laptop's CPU was running several times slower than normal around those runs. The PLC was right to stop, but it means these runs need a PC that is not slowed down. All failed logs are in [raw](../evidence/inspection/cell/raw).
 
 [cell.jsonl](../evidence/inspection/cell/cell.jsonl) holds every sample and `python -m station.inspection.cell_audit` scores it. To repeat a session on a PC with CODESYS and OIP:
 

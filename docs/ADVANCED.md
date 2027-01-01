@@ -1,4 +1,6 @@
-# R1.4 · Clean deployment and PLC verification
+# R1.4 · Clean install and PLC comparison
+
+This is the test record for R1.4. The release logic moved into its own PLC block, and its outputs were compared with expected values on every scan.
 
 **29 December 2026** · [Integrated CODESYS project](../plc/hmi/PCB-HMI-Integrated.project) · [OIP scene](../scene/PCB-Line.oip) · [PLC source](../plc/hmi/Integrated.st) · [Release interlock](../plc/ReleasePermission.st) · [Build log](../plc/hmi/Integrated.log)
 
@@ -48,7 +50,7 @@ A separate set of four runs used a native Standard.TON with a 500 ms preset and 
 | PASS one scan after the due scan | 494 ms | 514 ms | Review on timeout, no later release |
 | Actuator unavailable on the due scan | 480 ms | 500 ms | Fault, latched after readiness returned |
 
-The nominal 20 ms task does not guarantee a scan at exactly 500 ms. These measurements describe the local simulator. A result first visible on the due scan wins over timeout. They do not establish sub-scan ordering or a hard 500 ms wall-clock cutoff.
+The nominal 20 ms task does not guarantee a scan at exactly 500 ms. These measurements describe the local simulator. A result first visible on the due scan wins over timeout. They do not show the order of events within one scan, or an exact 500 ms cutoff.
 
 The [full-program test](../tools/verify_integrated.py) separately exercised held presence, readiness loss during routing, reset denial, clearance, an operator stop and an unavailable actuator. The last fault blocked the decision before any stroke. Restoring the actuator alone left the fault latched. Acknowledgment, empty-line confirmation and an accepted reset cleared it with motion off. A separate Start began batch 5.
 
@@ -56,7 +58,7 @@ The [full-program test](../tools/verify_integrated.py) separately exercised held
 
 - OIP provides simulated carriers, sensors and exit events. The live fixture infers ID from order and supplies synthetic results. Reader disagreement, stale source epochs and disputes were injected at the function block inputs in simulation. There is no physical reader or inspection hardware.
 - R1.4 inhibits a new decision if the actuator is unavailable at the gate. R1.3's jam scenario recorded a decision and then a missing exit. Historical traces retain the original behavior.
-- The [R1.3 link-loss timing limitation](FAULT_TESTS.md) still matters. A loss can precede its detection by the server watchdog. The block acts on the readiness input it receives. No physical safety claim follows from these tests.
+- The [R1.3 link-loss timing limitation](FAULT_TESTS.md) still matters. A loss can precede its detection by the server watchdog. The block acts on the readiness input it receives. These tests say nothing about physical safety.
 
 ## Reproduce the tests
 

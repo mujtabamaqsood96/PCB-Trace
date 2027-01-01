@@ -111,7 +111,10 @@ var Scene3D = function (canvas, onPick, still) {
     glow.emissiveIntensity = .12 + 2.4 * s.lamp + 5 * flash * s.lamp; lamp.intensity = 9 * s.lamp + 26 * flash * s.lamp; beam.material.opacity = .1 * s.lamp + .22 * flash * s.lamp;
     const st = plc.State, red = st === 5 && (plc.Acked || still || blink % 1 < .55), amber = st === 0 || (st === 3 && plc.ToReview), green = (st >= 1 && st <= 3) || st === 6;
     [green, amber, red].forEach((on, i) => { lights[i].emissiveIntensity = on ? 1.25 : .02; }); halo.intensity = red ? .5 : 0;
-    orbit.update(); renderer.render(scene, cam);
+    orbit.update(); renderer.render(scene, cam); if (soft) { const gl = renderer.getContext(); sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
   }
-  return { soft, draw, setBoard, flash: () => { flash = 1; } };
+  // True while the last software frame is still being drawn.
+  let sync = null;
+  const busy = () => { if (!sync) return false; const gl = renderer.getContext(); if (gl.getSyncParameter(sync, gl.SYNC_STATUS) !== gl.SIGNALED) return true; gl.deleteSync(sync); sync = null; return false; };
+  return { soft, busy, draw, setBoard, flash: () => { flash = 1; } };
 };
