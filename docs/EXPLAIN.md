@@ -1,8 +1,8 @@
-# How PCB Trace works
+# How it works
 
 ## The problem
 
-A factory line inspects circuit boards, then a sorter sends each one to PASS or REVIEW. The inspection result and the board travel separately: one through a network, one on a belt. If two boards swap places, a PASS for the good board can release the bad one. Nothing in the message is wrong. It is just about a different board.
+A factory line inspects circuit boards, then a sorter sends each one to PASS or REVIEW. The inspection result and the board travel separately: one through a network, one on a belt. If two boards swap places, a PASS for the good board can release the bad one. Nothing in the message is wrong. It is simply about a different board.
 
 This project simulates that line and tests a fix: read the board's identity at the moment of release, and take the verdict from the same image.
 
@@ -24,7 +24,7 @@ This project simulates that line and tests a fix: read the board's identity at t
 4. **Classify.** A small neural network with 49,285 parameters looks at each pair and gives five probabilities: OK, missing, shifted, reversed or bridged.
 5. **Decide.** The worst part sets the board's score. A low score is a pass, a high score is a fail, and the band between is uncertain.
 
-The baseline does steps 1 to 3, then simply measures how different the two crops look. It has no idea which differences matter, so normal variation hides small defects such as solder bridges.
+The simpler method it is compared with, image differencing, does steps 1 to 3 and then measures how different the two crops look. It has no idea which differences matter, so normal variation hides small defects such as solder bridges.
 
 ## How the PLC decides
 
@@ -59,7 +59,7 @@ Inspection took a median of 27 ms per board on one CPU thread in Python. That ex
 - Two long connected sessions failed because a reply was lost. Shorter sessions worked. The cause was not found. Three later runs stopped with alarm 22 because the laptop's CPU had slowed down.
 - It is not a safety system, and it has not run on PLC hardware.
 
-## Ten interview questions
+## Questions and answers
 
 **1. What problem does this solve?**
 It stops a correct verdict from being applied to the wrong board. In 60 PLC simulation trials, 40 had the wrong board or a hidden label. A rule that trusted board order released all 40. The label check released none: 20 stopped the line and 20 went to review.
@@ -67,19 +67,19 @@ It stops a correct verdict from being applied to the wrong board. In 60 PLC simu
 **2. Why compare with a golden board instead of training on whole images?**
 The layout is known, so the question is small: does this part look like it should? One small network can then serve all 16 parts, it needs less data, and it says which part failed.
 
-**3. How do you know the results are not from memorised boards?**
-Training, validation, test and hard-light boards use separate seed ranges. I fixed the thresholds on validation boards and recorded file hashes before scoring the test set once. The git commit came just after scoring, so the order rests on the hash file and not on the commit history.
+**3. Could the model have memorised the test boards?**
+Training, validation, test and hard-light boards use separate seed ranges. I fixed the thresholds on validation boards and recorded file hashes before scoring the test set once. The git commit came just after scoring, so the hash file is the only record of that order.
 
-**4. Why is the baseline fair?**
+**4. Is the comparison with image differencing fair?**
 It gets the same images, alignment and crops. I tried 27 versions on validation boards and kept the best. Both methods were tuned to reject 4 and review 16 of 2,000 good validation boards. On the test set the rates drifted slightly, to 4 and 2 rejects out of 800.
 
 **5. Why have an "uncertain" result?**
 A forced yes or no hides doubt. Uncertain boards go to a person. In normal light that was 10 of 1,600 boards. In hard light it was 165 of 800, including those with no usable image.
 
-**6. Which failure worries you most?**
+**6. What is the biggest weakness?**
 Hard light. The model rejects too many good boards, which would make operators stop trusting it. I would train on wider lighting, add a check on image quality, and then test on a new unseen set. I left this set alone, because tuning on it would make its result meaningless.
 
-**7. Did you change the PLC program for this release?**
+**7. Did the PLC program change when inspection was added?**
 No. The new verdicts use the existing codes, and code 3 now also means uncertain. The message's "result ID" field names the request being answered. The label read from the image goes in its own field, and the PLC compares that with the board it expects.
 
 **8. How is an image tied to the right board?**

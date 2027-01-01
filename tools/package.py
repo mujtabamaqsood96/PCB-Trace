@@ -3,7 +3,7 @@ from pathlib import Path
 import zipfile, re
 from urllib.parse import unquote
 root=Path(__file__).resolve().parents[1]
-patterns=['plc/hmi/*.st','plc/hmi/*.project','plc/hmi/*.log','docs/HMI.md','*.py','README.md','requirements.txt','ACCEPTANCE_TESTS.csv','PROJECT_SPEC.md',
+patterns=['plc/hmi/*.st','plc/hmi/*.project','plc/hmi/*.log','docs/HMI.md','*.py','README.md','requirements.txt','ACCEPTANCE_TESTS.csv',
           'PCB Replay.html','static/replay.html','static/vendor/inter*','tests/*.py',
           'scene/*','plc/*.st','plc/PCB-Inspector.project','evidence/**/*','docs/COMMISSIONING.md',
           'docs/compatibility/README.md','tools/*.py','tools/cell_wire.st','docs/FAULT_TESTS.md','docs/ADVANCED.md']

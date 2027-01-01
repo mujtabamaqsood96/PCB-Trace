@@ -4,3 +4,9 @@
 *.mp4 binary
 *.png binary
 *.woff2 binary
+# Built pages and bundled libraries. Keep them out of the language bar.
+*.html linguist-generated
+static/vendor/** linguist-vendored
+evidence/** linguist-documentation
+# GitHub reads .st as Smalltalk. Pascal highlighting fits Structured Text better.
+*.st linguist-language=Pascal linguist-detectable=false

@@ -1,4 +1,4 @@
-# PCB inspection operator screen
+# Operator screen guide
 
 The integrated CODESYS Visualization is called **Cell_HMI**. The projects were built in CODESYS V3.5 SP22 Patch 6 x64. The display runs inside the engineering IDE. WebVisu and TargetVisu are omitted. The earlier [controller](../plc/PCB-Inspector.project) and [live Modbus results](../evidence/live/README.md) are preserved separately.
 
@@ -33,7 +33,7 @@ Open [PCB-HMI-Commissioning.project](../plc/hmi/PCB-HMI-Commissioning.project) f
 | Account for both carriers, Confirm empty, then Reset | [Ready](../evidence/hmi/ready.png) shows two manual removals. Feed, infeed and sorter are off. |
 | Issue a separate Start | [Batch 3](../evidence/hmi/restarted.png) finishes with zero pending. |
 
-The last gate token, matched ID, wait and verdict remain visible for diagnosis. Gate 0 means the gate beam is clear. Matched ID 000 means no result has been selected. Last result is the latest incoming message and may refer to another board. Last removal refers to the previous reconciliation. The three most recent events are held in memory. Batch time counts active seconds. Ready input reports a permissive, not independent proof that communication is fresh.
+The last gate token, matched ID, wait and verdict remain visible for diagnosis. Gate 0 means the gate beam is clear. Matched ID 000 means no result has been selected. Last result is the latest incoming message and may refer to another board. Last removal refers to the previous reconciliation. The three most recent events are held in memory. Batch time counts active seconds. Ready shows that the input is on. It does not prove that the connection is still live.
 
 ## External project and limitations
 

@@ -1,4 +1,4 @@
-# PCB-Inspector commissioning notes
+# R1 · First PLC setup notes
 
 For the current 21572 application see the [R1.4 instructions](ADVANCED.md). For 21571 use the [R1.3 commissioning report](FAULT_TESTS.md). The instructions below cover the earlier 21570 application.
 
@@ -16,7 +16,7 @@ Use only a local Windows simulation with no physical I/O. The earlier [conveyor 
 6. On a clear, stationary cell, the command `jam` injects a blocked sorter, repeats Start, acknowledges and requests reset while blocked. Alarm 21 must remain. Stop the simulation and account for every carrier, including between beams. Clear the virtual scene to remove outstanding carriers to manual review. Restart the empty simulation, check all positions, and use `recover` only after confirming removal. This command acknowledges, **attests a complete physical check** and requests reset. It leaves the cell stationary. Start separately.
 7. Stop the simulation and use Online → Reset Warm on this test application to clear the listener. Verify no port 502 listener remains, log out and stop the local test service if required. Recheck port ownership after a runtime restart because a boot application may be retained.
 
-Do not run the polling recorder during a disconnect test. Another client can affect server watchdog behavior. Check loss of each side separately. A single ready beam is a permissive, not proof of fresh communication. Loss of OIP polling latched alarm 22. The [new HMI tests](FAULT_TESTS.md) cover controller loss during motion and recovery with an occupied pocket. Exact trip timing remains unmeasured. Do not treat an unchanged last value as fresh feedback.
+Do not run the polling recorder during a disconnect test. Another client can affect server watchdog behavior. Check loss of each side separately. One ready beam does not prove that the connection is still live. Loss of OIP polling latched alarm 22. The [new HMI tests](FAULT_TESTS.md) cover controller loss during motion and recovery with an occupied pocket. Exact trip timing remains unmeasured. Do not treat an unchanged last value as fresh feedback.
 
 ## Register map, zero based
 

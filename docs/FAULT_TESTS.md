@@ -1,4 +1,6 @@
-# Live HMI commissioning · 29 December 2026
+# R1.3 · Fault tests with the operator screen
+
+This is the test record for R1.3, run on 29 December 2026.
 
 **All three remaining fault cases passed on the local virtual cell.** The commissioning project adds a repeated release request, a guard against duplicate strokes and two counters on Cell_HMI. The controller ran in CODESYS Control Win V3 x64 3.5.22.60 with a 20 ms task. Open Industry Project 2026.12.13 provided both the desktop scene and the headless physics engine.
 
@@ -29,13 +31,13 @@ The [desktop trace](../evidence/commissioning/20261229-025124-desktop.csv) conta
 
 ## T25 · Reconnect at an occupied gate
 
-The same [Control Win trace](../evidence/commissioning/20261229-024833-control-win.csv) records the following sequence. Using OIP headless let us keep the carrier in place across the socket interruption without resetting the desktop scene. The [adapter](../tools/loopback_tests.py) replayed command history against the [OIP scene](../scene/PCB-Check.oip) using [I/O wiring only](../tools/cell_wire.st). The PLC made every routing decision.
+The same [Control Win trace](../evidence/commissioning/20261229-024833-control-win.csv) records the following sequence. OIP headless kept the carrier in place across the socket interruption without resetting the desktop scene. The [adapter](../tools/loopback_tests.py) replayed command history against the [OIP scene](../scene/PCB-Check.oip) using [I/O wiring only](../tools/cell_wire.st). The PLC made every routing decision.
 
 1. Gate 041 was occupied at step 243 with two admitted and no exits. Polling stopped. With motion disabled in the disconnected test client, the same gate was still occupied at step 303.
 2. A read before restoring inputs showed alarm 22. Restoring ready with the gate high left the fault latched. Acknowledge succeeded. Confirm empty was refused. Reset increased denials by one. Start produced no motion or new batch.
 3. The test cleared both virtual carriers to represent manual removal, verified the empty scene, confirmed two removals and reset to stationary Ready. A separate Start completed a new batch with three pass and one review collections.
 
-**Timing limitation.** The PLC accepted one decision for 041 between the last connected hold and the fault sample. Its 300 ms fixture delay is shorter than the 750 ms communication timeout. No exit was credited. A command can therefore be issued before loss is detected. Reconnection did not start motion. This test establishes latched recovery for a detected outage. It does not establish immediate inhibit on a dropped packet, behavior during shorter gaps, or safety on physical equipment.
+**Timing limitation.** The PLC accepted one decision for 041 between the last connected hold and the fault sample. Its 300 ms fixture delay is shorter than the 750 ms communication timeout. No exit was credited. A command can therefore be issued before loss is detected. Reconnection did not start motion. This test shows that the fault stays on after an outage is detected. It does not show an immediate stop on one lost packet, what happens in shorter gaps, or safety on real equipment.
 
 ## Repeat the checks
 
