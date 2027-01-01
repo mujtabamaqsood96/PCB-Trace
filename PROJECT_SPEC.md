@@ -41,17 +41,6 @@ This document defines the experiment and the software to build. All timing value
 
 An asynchronous result arriving after another board's result is our **constructed stress case**. Those sources establish the industrial context. They provide no measured fault probability or evidence that a particular vendor has this defect.
 
-### What employers can inspect
-
-| Hiring signal | Evidence to hand over | How to demonstrate it |
-|---|---|---|
-| [BEUMER graduate automation](https://jobs.smartrecruiters.com/BEUMERGroup1/744000154976400) describes virtual commissioning, PLC programming, I/O and documentation | State diagram, I/O table, controller tests and CODESYS project | Disconnect the controller. Show the stop, reset conditions and a clean restart. |
-| [Avanceon application engineering](https://avanceon.breezy.hr/p/e9f8f353f1c0-application-engineer) covers interlocks, Modbus, alarms and factory acceptance tests | Modbus trace, alarm list and documented acceptance results | Read one input block and trace the output command to a board. |
-| [Bosch Malaysia test engineering](https://jobs.smartrecruiters.com/BoschGroup/744000128397279-test-engineer) highlights test coverage, troubleshooting, scripting and efficiency | Fault matrix, automated regression suite and throughput comparison | Explain the slowest good board and one failed test found during development. |
-| [Abu Dhabi automation role](https://jobs.smartrecruiters.com/GhobashGroup/744000118165588) includes acceptance testing and commissioning | Reproducible acceptance checklist with expected and actual output | Demonstrate why clearing an alarm does not authorize motion. |
-
-These descriptions are skill references. Some roles have nationality or experience restrictions. The project does not establish eligibility or vendor-specific PLC experience.
-
 ### What already exists
 
 | Reference | Existing capability | Decision for this project |
@@ -465,15 +454,3 @@ Before coding, sketch the two-board timeline and predict each policy's output. W
 1. Why does matching alone not settle the design? Immediate review protects identity but can waste good boards.
 2. How do you know the controller is not reading the answer key? Show the observation type, no-truth test and independent scorer.
 3. What fails in a real line? Discuss identity reuse, wrong inspection verdicts, scan jitter, feedback uncertainty and what measurements would be needed.
-
-### Résumé wording after verification
-
-**After M1** — Built a Python simulation of a PCB inspection line and compared three routing policies under delayed, missing and duplicated test results. Replayed individual board histories to investigate incorrect releases and unnecessary reviews.
-
-**Measured bullet template** — Across [verified workload count] simulated workloads, [policy] changed unnecessary reviews from [B count / good boards] to [C count / good boards], with [measured change] in good boards per minute. State the escape count and denominator separately.
-
-**After M2** — Integrated the simulated plant and controller over Modbus TCP and verified stale-command rejection, communication-loss handling and restart behavior with [verified count] tests.
-
-**After M3** — Tested a Structured Text release interlock in CODESYS against [verified count] recorded input sequences and compared its outputs with a Python reference.
-
-Use only the lines supported by the completed release. For a one-page résumé, keep two bullets and one link. Leave projected numbers and unfinished tools out. No application, publication or résumé change is part of this planning document.

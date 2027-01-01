@@ -10,7 +10,7 @@
 | Defective boards passed by inspection | 373 of 800, image differencing | **8 of 800**, trained model |
 | Good boards rejected by inspection | **2 of 800**, image differencing | 4 of 800, trained model |
 
-**Try it:** download [Break the Cell.html](Break%20the%20Cell.html) and double-click it. It works offline on a computer or phone. Remove a part, swap two boards or freeze the camera, and the trained model and PLC logic respond live. [Watch the 60-second video](evidence/inspection/demo/walkthrough.mp4).
+**[Try the live demo](https://mujtabamaqsood96.github.io/PCB-Trace/)** on a computer or phone. Remove a part, swap two boards or freeze the camera, and the trained model and PLC logic respond live. [Watch the 60-second video](https://mujtabamaqsood96.github.io/PCB-Trace/evidence/inspection/demo/walkthrough.mp4). To run it offline, download [Break the Cell.html](Break%20the%20Cell.html) and double-click it.
 
 Everything here is simulation. The model is weak in light it was not trained on: it wrongly rejected 109 of 400 good boards there and sent 119 more to review. [Full results](evidence/inspection/results.md) · [How it all works, in plain language](docs/EXPLAIN.md)
 
