@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/'evidence/inspection/demo/walkthrough.mp4'
 GIF = ROOT/'docs/media/break-the-cell.gif'
 FPS = 20
-CSS = '''header{display:none}main{padding-top:14px!important}body{padding-bottom:140px}#tryout,#ms{display:none}#line{align-self:start}#stage{flex:none!important;height:424px!important;min-height:0!important}
-#cap{position:fixed;left:0;right:0;bottom:0;height:112px;background:#0b2428;color:#fff;padding:17px 34px;z-index:9;font:400 21px/1.35 Inter}
-#cap b{display:block;font-size:27px;letter-spacing:-.01em;margin-bottom:2px}#cap small{position:absolute;right:34px;top:22px;font-size:15px;color:#a9c6c0}
-#dot{pointer-events:none;position:fixed;width:30px;height:30px;margin:-15px;border-radius:50%;border:4px solid #ffb02e;background:#ffb02e55;z-index:10;opacity:0}
-#end{position:fixed;inset:0;background:#0b2428;color:#fff;z-index:11;padding:86px 110px;font:400 27px/1.45 Inter}#end h1{font-size:52px;margin:0 0 34px;white-space:normal}#end table{width:100%}#end td,#end th{border-color:#36575a;padding:15px 0;color:#fff;font-size:27px}#end p{color:#a9c6c0;margin-top:34px}'''
+CSS = '''#title p,#tryout,#ms{display:none!important}#top{padding-top:14px!important;padding-bottom:140px!important}#stage{height:462px!important}
+#cap{position:fixed;left:0;right:0;bottom:0;height:112px;background:#17181c;color:#fff;padding:17px 34px;z-index:9;font:400 21px/1.35 Inter}
+#cap b{display:block;font:700 30px/1.15 var(--din);margin-bottom:4px}#cap small{position:absolute;right:34px;top:22px;font-size:15px;color:#c9cac6}
+#dot{pointer-events:none;position:fixed;width:30px;height:30px;margin:-15px;border-radius:50%;border:4px solid #fff;background:#1b3fc4;box-shadow:0 0 0 3px #1b3fc4;z-index:10;opacity:0}
+#end{position:fixed;inset:0;background:#1b3fc4;color:#fff;z-index:11;padding:80px 110px;font:400 27px/1.45 Inter}#end h1{margin:0 0 40px}#end table{width:100%}#end td,#end th{border-color:#8fa4f0;padding:16px 0;color:#fff;font:600 29px/1.2 var(--din)}#end th{color:#ffcb05}#end p{color:#dfe5ff;margin-top:34px}'''
 
 
 class Film:

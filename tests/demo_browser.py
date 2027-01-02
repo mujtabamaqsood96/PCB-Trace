@@ -142,6 +142,7 @@ def check(browser, name, folder):
     page.locator('#tabs button').nth(1).click()
     page.locator('[data-fault=mask]').click()
     wait('demo.idle')
+    assert page.locator('#tabs small').nth(1).inner_text() == 'No label'
     key('Start')
     wait('demo.cell.plc.State === 1')
     wait('demo.cell.plc.State === 6')

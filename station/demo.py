@@ -13,19 +13,18 @@ FIELDS = 'state alarm reason pass_cmd review_cmd discarded'.split()
 
 def results():
     sets = json.loads((ROOT/'evidence/inspection/summary.json').read_text())['sets']
-    def cell(v):
-        return f'{v[0]:,} of {v[1]:,} ({100*v[0]/v[1]:.1f}%)'
     def pick(name, method):
         s = sets[name][method]
         good, bad, bridge = s['good'], s['defective'], s['defects']['bridge']
         return [(bad['passed'], bad['boards']), (good['rejected'], good['boards']), (good['review'], good['boards']), (bridge['failed'], bridge['boards'])]
-    head = ['Defective boards passed', 'Good boards rejected', 'Good boards sent to review', 'Solder bridges failed']
-    rows = []
+    def bar(kind, v):
+        return f'<p class="{kind}"><span style="--v:{v[0]/v[1]:.4f}"><i></i></span>{v[0]:,} of {v[1]:,}</p>'
+    head = ['Defective boards passed', 'Good boards rejected', 'Good boards sent to review', 'Solder bridges failed (more is better)']
+    out = '<p id="key"><span>Trained model</span><span>Image differencing</span></p><div id="bars">'
     for name, title in (('test', 'Normal light'), ('hard', 'Hard light, never used in training')):
-        rows.append(f'<tr class="set"><th colspan="3">{title}</th></tr>')
-        rows += [f'<tr><td>{h}</td><td>{cell(x)}</td><td>{cell(y)}</td></tr>' for h, x, y in zip(head, pick(name, 'cnn'), pick(name, 'diff'))]
-    return ('<div class="scroll"><table><thead><tr><th>Boards</th><th>Trained model</th><th>Image differencing</th></tr></thead><tbody>'
-            + ''.join(rows)+'</tbody></table></div><p class="note">Both methods were tuned to reject the same number of good boards on a separate validation set. '
+        rows = zip(head, pick(name, 'cnn'), pick(name, 'diff'))
+        out += f'<div><h3>{title}</h3>'+''.join(f'<h4>{h}</h4>{bar("cnn", x)}{bar("diff", y)}' for h, x, y in rows)+'</div>'
+    return (out+'</div><p class="note">Both methods were tuned to reject the same number of good boards on a separate validation set. '
             'The model handles unfamiliar light poorly: it rejects or reviews more than half of the good boards.</p>')
 
 
