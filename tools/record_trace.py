@@ -42,16 +42,15 @@ def main():
             assert page.evaluate('document.body.scrollWidth<=innerWidth')
         page.set_viewport_size({'width':1920,'height':1080})
         page.add_style_tag(content="""
-        body{background:#102d31;padding-left:520px}
-        main{background:#f1f4f3;min-height:1014px}main.wrap,header .wrap{max-width:100%;padding-inline:60px}
-        header{background:#174447} aside{position:absolute;left:0;top:0;bottom:0;width:520px;color:white;padding:65px 47px}
-        aside h1{font-size:58px;line-height:1.09;letter-spacing:-2px;margin:36px 0}
-        aside p{font-size:26px;line-height:1.53;color:#d6eae4}
-        aside span{color:#90e9c2;font-weight:650;letter-spacing:2px;font-size:18px}
-        aside .count{margin-top:106px;color:#90e9c2;font-size:25px}
+        body{padding-left:520px;min-height:1080px}footer{display:none}.wrap{max-width:100%;padding-inline:60px}
+        aside{position:absolute;left:0;top:0;height:1080px;width:520px;background:#1b3fc4;color:white;padding:65px 47px}
+        aside h1{font-size:82px;line-height:.95;margin:30px 0 36px;white-space:normal}
+        aside p{font-size:26px;line-height:1.5}
+        aside span,aside .count{color:#ffcb05;font:700 26px var(--din)}
+        aside .count{margin-top:106px}
         aside .end{position:absolute;bottom:64px;left:47px}
-        .accent{outline:4px solid #039c80;outline-offset:4px}
-        .progress{height:6px;position:fixed;bottom:0;left:0;background:#62e5b0}
+        .accent{outline:5px solid #1b3fc4;outline-offset:6px}.card.accent{clip-path:none}
+        .progress{height:8px;position:fixed;bottom:0;left:0;background:#c8201a}
         """)
         page.evaluate("""()=>{document.body.insertAdjacentHTML('beforeend','<aside></aside><div class="progress"></div>')}""")
         video=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','image2pipe','-framerate','5',
@@ -65,7 +64,7 @@ def main():
                 if tab=='batch':page.locator('tbody button').nth(item-41).click()
                 page.mouse.move(4,4)
                 page.evaluate("""([i,title,story])=>{
-                    document.querySelector('aside').innerHTML='<span>PCB TRACE &nbsp; / &nbsp; 01</span><div class="count">0'+(i+1)+' &nbsp; / &nbsp; 08</div><h1>'+title+'</h1><p>'+story+'</p><div class="end"><span>VIRTUAL COMMISSIONING</span></div>';
+                    document.querySelector('aside').innerHTML='<span>PCB Trace</span><div class="count">'+(i+1)+' of 8</div><h1>'+title+'</h1><p>'+story+'</p><div class="end"><span>Virtual commissioning</span></div>';
                     document.querySelector('.progress').style.width=(i+1)*12.5+'%';
                     document.querySelector(['.grid section:last-child','.strip','.tiles .sel','.tiles .sel','.tiles .sel','.grid section:first-child','.log','.grid section:first-child'][i]).classList.add('accent')
                 }""",[i,title,story])

@@ -88,8 +88,9 @@
   }
 
   // Camera panel
+  let stamped = '';
   function pick(k) { if (k !== selected) site = null; selected = k; show(); tabs(); }
-  function tabs() { boards.forEach((b, k) => { const t = $('tabs').children[k]; t.setAttribute('aria-selected', k === selected); t.toggleAttribute('data-hurt', !!(b.defects.length || b.mask)); }); }
+  function tabs() { boards.forEach((b, k) => { const t = $('tabs').children[k]; t.setAttribute('aria-selected', k === selected); const v = b.view && b.view.rev === b.rev ? b.view : null, c = v ? v.code || 0 : '', lost = c === 1 && !v.label; t.dataset.c = lost ? 2 : c; t.lastChild.textContent = lost ? 'No label' : ['No image', 'Pass', 'Fail', 'Unsure'][c] || ''; }); }
   function show() {
     const b = boards[selected], r = b.view, old = !r || r.rev !== b.rev; $('busy').hidden = !old;
     if (r) $('image').getContext('2d').putImageData(new ImageData(r.frame, 480, 360), 0, 0);
@@ -105,10 +106,11 @@
     $('ms').textContent = old || r.code === null ? '' : `Model time ${Math.round(r.ms)} ms.`;
     if (old) { c.textContent = 'Inspecting'; c.dataset.c = ''; $('why').textContent = ''; }
     else {
-      c.dataset.c = r.code || 0; c.textContent = r.code === null ? 'No usable image' : ['', 'Pass', 'Fail', 'Uncertain, send to review'][r.code];
+      c.dataset.c = r.code || 0; c.textContent = r.code === null ? 'No usable image' : ['', 'Pass', 'Fail', 'Uncertain'][r.code];
       const hits = r.probabilities.filter(p => 1 - p[0] >= DATA.model.thresholds.fail).length, s = r.site >= 0 && SITES[r.site].ref;
       $('why').textContent = r.code === null ? 'The camera cannot find the board markers.' : (r.code === 1 ? `Highest defect score ${pct(r.score)} at ${s}.` : `${s} looks ${r.kind === 'bridge' ? 'bridged' : r.kind}, ${pct(r.score)}${hits > 1 ? `, and ${hits - 1} more` : ''}.`) + (r.code === 1 && truth ? ` The model missed your change: ${truth}.` : '') + (r.label && r.label !== b.serial ? ' Label misread.' : '');
     }
+    const mark = old ? '' : `${selected}/${b.rev}`; if (mark !== stamped) { stamped = mark; c.classList.remove('hit'); if (mark) { void c.offsetWidth; c.classList.add('hit'); } }
     const shut = locked(selected), s = site === null ? null : SITES[site], d = s && b.defects.find(d => d.site === site);
     $('picked').textContent = shut ? `Board ${id3(b.serial)} has already been photographed. Pick a later board or start a new batch.` : !s ? 'Click any component in the image or on the 3D board to damage it.' : `${s.ref}, ${KIND[s.kind]}${d ? ', ' + DONE[d.type] : ''}. ${Board.POLAR.includes(s.kind) ? '' : 'It has no polarity to reverse.'}`;
     for (const x of $('damage').children) { const t = x.dataset.do; x.disabled = shut || !s || (t === 'ok' ? !d : !Board.allowed(t).includes(site)); }
@@ -164,7 +166,7 @@
 
   // Build the static parts of the page and connect the controls.
   const demo = window.demo = { speed: 1, cell, boards, escaped, changed, inspect: a => call('run', a), get idle() { return ready && !running && !queue.length; }, get order() { return order; }, get soft() { return !!scene && scene.soft; } };
-  boards.forEach((b, k) => { const t = document.createElement('button'); t.setAttribute('role', 'tab'); t.textContent = '0' + b.serial; t.setAttribute('aria-label', `Board 0${b.serial}`); t.onclick = () => { follow = false; pick(k); }; $('tabs').append(t); });
+  boards.forEach((b, k) => { const t = document.createElement('button'); t.setAttribute('role', 'tab'); t.append('0' + b.serial, document.createElement('small')); t.setAttribute('aria-label', `Board 0${b.serial}`); t.onclick = () => { follow = false; pick(k); }; $('tabs').append(t); });
   const NS = 'http://www.w3.org/2000/svg';
   for (let i = 0; i <= SITES.length; i++) {
     const g = document.createElementNS(NS, 'g'); for (const [n, c] of [['rect', 'hit'], ['rect', 'tag'], ['text', '']]) { const e = document.createElementNS(NS, n); if (c) e.setAttribute('class', c); g.append(e); } g.children[1].setAttribute('rx', 3); g.firstChild.setAttribute('rx', 3);
@@ -172,7 +174,8 @@
     $('marks').append(g);
   }
   function choose(i) { follow = false; site = i; show(); }
-  $('controls').onclick = e => { const k = e.target.dataset.key; if (k) press(k); }; $('faults').onclick = e => { const k = e.target.dataset.fault; if (k && ready) fault(k); }; $('rules').onclick = e => { const k = e.target.dataset.rule; if (k) { rule = k; note(k === 'order' ? 'Rule: trust board order' : 'Rule: check label and inspect', 'you'); } }; $('damage').onclick = e => { const k = e.target.dataset.do; if (k) damage(k); }; $('tryout').onclick = e => { const k = e.target.dataset.try; if (k && ready) tryout(k); };
+  const hit = (e, k) => { const b = e.target.closest(`button[data-${k}]`); return b && b.dataset[k]; };
+  $('controls').onclick = e => { const k = hit(e, 'key'); if (k) press(k); }; $('faults').onclick = e => { const k = hit(e, 'fault'); if (k && ready) fault(k); }; $('rules').onclick = e => { const k = hit(e, 'rule'); if (k) { rule = k; note(k === 'order' ? 'Rule: trust board order' : 'Rule: check label and inspect', 'you'); } }; $('damage').onclick = e => { const k = hit(e, 'do'); if (k) damage(k); }; $('tryout').onclick = e => { const k = hit(e, 'try'); if (k && ready) tryout(k); };
   $('check').onclick = () => { const out = Plc.vectors(DATA.trials.inputs.map(([observed, code]) => ({ observed, code }))), same = DATA.trials.rows.filter((row, i) => DATA.trials.fields.every((f, j) => out[i][f] === row[j])).length; $('checked').textContent = `${same} of ${DATA.trials.rows.length} trials match on state, alarm, reason, pass, review and discarded.`; };
   try { scene = Scene3D($('view'), p => { follow = false; pick(p.k); const i = SITES.findIndex(s => Math.abs(p.x - s.x) <= s.w / 2 + 5 && Math.abs(p.y - s.y) <= s.h / 2 + (s.kind === 'qfp' || s.kind === 'soic' ? 14 : 5)); if (i >= 0) choose(i); }, still); }
   catch (e) { console.warn('No 3D view:', e.message); $('view').hidden = true; $('nogl').hidden = false; }

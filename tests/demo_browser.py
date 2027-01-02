@@ -14,6 +14,12 @@ OUT = ROOT/'evidence/inspection/demo'
 # The browser's own speed notice about reading back a software-drawn canvas. The page does not cause it.
 DRIVER = 'GL Driver Message (OpenGL, Performance'
 SOFTWARE = ['--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+# The demo damages boards at random, and the model misses a few of them. This test checks the page, so it
+# repeats the same damage every time. station.inspection.evaluate measures how often the model is right.
+SEED = 1
+REPEATABLE = f'''(() => {{ let a = {SEED}; Math.random = () => {{
+  a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }}; }})()'''
 SIZES = dict(desktop=(1440, 900, False), phone=(390, 844, True))
 
 
@@ -21,6 +27,7 @@ def check(browser, name, folder):
     w, h, mobile = SIZES[name]
     context = browser.new_context(viewport=dict(width=w, height=h), offline=True, is_mobile=mobile, has_touch=mobile, device_scale_factor=2 if mobile else 1)
     page = context.new_page()
+    page.add_init_script(REPEATABLE)
     problems = []
     page.on('console', lambda m: problems.append(m.text) if m.type in ('error', 'warning') and DRIVER not in m.text else None)
     page.on('pageerror', lambda e: problems.append(str(e)))
@@ -135,6 +142,7 @@ def check(browser, name, folder):
     page.locator('#tabs button').nth(1).click()
     page.locator('[data-fault=mask]').click()
     wait('demo.idle')
+    assert page.locator('#tabs small').nth(1).inner_text() == 'No label'
     key('Start')
     wait('demo.cell.plc.State === 1')
     wait('demo.cell.plc.State === 6')
